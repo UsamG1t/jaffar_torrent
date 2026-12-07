@@ -183,7 +183,7 @@ int main(void) {
 }
 ```
 
-[Источник · С49](../Mutation_tasks.md)
+[Источник · С49](../Mutation_tasks.html)
 
 ### 10. Счётчик с двумя строками
 
@@ -216,7 +216,7 @@ int main(void) {
 }
 ```
 
-[Источник · С50](../Mutation_tasks.md)
+[Источник · С50](../Mutation_tasks.html)
 
 ## Быстрый счёт
 
