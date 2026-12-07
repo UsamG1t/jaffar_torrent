@@ -1,0 +1,2857 @@
+
+
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical materials for learning Operating Systems">
+      
+      
+      
+        <link rel="canonical" href="https://usamg1t.github.io/jaffar_torrent/Articles/04_RAID/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20RAID.html">
+      
+      
+      
+      
+        <link rel="prev" href="../03_OSI_TCP-IP_Sockets/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82%D1%8B.html">
+      
+      
+        <link rel="next" href="../05_Virtual_Memory/%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B%20%D0%B2%D0%B8%D1%80%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Системы хранения данных RAID - Anthology of Operating Systems</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Перейти к содержанию
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../index.html" title="Anthology of Operating Systems" class="md-header__button md-logo" aria-label="Anthology of Operating Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Навигация</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Anthology of Operating Systems
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Системы хранения данных RAID
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Поиск</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Поиск">
+  <button type="button" class="md-search__button">
+    Поиск
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Anthology of Operating Systems" class="md-nav__button md-logo" aria-label="Anthology of Operating Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Anthology of Operating Systems
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  README
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Intro.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Intro
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Articles
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Articles
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  00 C bases
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  00 C bases
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00_C_bases/%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D1%8B%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B2%D0%B8%D0%BD%D1%83%D1%82%D0%BE%D0%B9%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%20%D0%AF%D0%9F%20%D0%A1%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  include
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 Multiprocess Programming
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  01 Multiprocess Programming
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_Multiprocess_Programming/%D0%9F%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B%20%D0%B8%20%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BD%D0%BE%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Процессы и многопроцессное программирование
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 Multithreading Programming
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  02 Multithreading Programming
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_Multithreading_Programming/%D0%9B%D0%B5%D0%B3%D0%BA%D0%BE%D0%B2%D0%B5%D1%81%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B%20%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D0%BD%D0%B8%D1%82%D1%8F%D1%85.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Легковесные процессы и программирование на нитях
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 OSI TCP IP Sockets
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  03 OSI TCP IP Sockets
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_OSI_TCP-IP_Sockets/%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Организация сетевого взаимодействия
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_OSI_TCP-IP_Sockets/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82%D1%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Сокеты
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 RAID
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  04 RAID
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Системы хранения данных RAID
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20RAID.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Системы хранения данных RAID
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#raid-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID</strong>-<strong>0</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#применение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Применение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-1</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#применение_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Применение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID 2</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-3</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-4</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-5</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-6</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 Virtual Memory
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  05 Virtual Memory
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_Virtual_Memory/%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B%20%D0%B2%D0%B8%D1%80%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Особенности структуры виртуальной памяти
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 FileSystems
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  06 FileSystems
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_FileSystems/From_00_Theory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  From 00 Theory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_FileSystems/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловых систем
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 Shell Engine
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  07 Shell Engine
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_Shell_Engine/%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BD%D0%BE%D0%B9%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20Shell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Особенности процессной работы командной оболочки Shell
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tasks
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tasks
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/Mutation_tasks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Мутационные задачи по ОС
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/Test_20251109.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Test 20251109
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%B4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Задачи на код
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Задачи
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/%D0%9B%D0%B0%D0%B9%D1%84%D1%85%D0%B0%D0%BA%D0%B8%20%D0%BA%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%D0%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Лайфхаки к задачам
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/%D0%9F%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D0%B8%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Подборки задач
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%D1%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Тренировочные наборы
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SpeedSelfWork
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  SpeedSelfWork
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/SpeedSelfWork/Var1_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/SpeedSelfWork/Var2_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/SpeedSelfWork/Var3_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/SpeedSelfWork/Var4_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 4
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/SpeedSelfWork/Var5_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 5
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/SpeedSelfWork/Var6_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 6
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/SpeedSelfWork/Var7_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 7
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Tasks/SpeedSelfWork/Var8_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 8
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#raid-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID</strong>-<strong>0</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#применение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Применение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-1</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#применение_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Применение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID 2</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-3</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-4</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-5</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#реализация_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Реализация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raid-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <strong>RAID-6</strong>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RAID-6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#преимущества_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#недостатки_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Недостатки:
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+  <h1>Системы хранения данных RAID</h1>
+
+<p>RAID - Redundant Array of Independent Disks, избыточный массив независимых (недорогих) дисков. \
+RAID-система - это совокупность физических дисковых устройств, которая представляется в операционной системе, как одно устройство, имеющее возможность организации параллельных обменов. Помимо этого образуется избыточная информация, используемая для контроля и восстановления информации, хранимой на этих дисках. \
+RAID-системы предполагают размещение на разных устройствах, составляющих RAID-массив, порций данных фиксированного размера, называемых полосами, которыми осуществляется обмен в таких системах. Размер полосы зависит от конкретного устройства\
+На данный момент выделяют семь моделей RAID-систем (от нулевой до шестой). Рассмотрим их по порядку. </p>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NUM_OF_DISKS_RAID0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NUM_OF_DISKS_RAID1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="p">};</span>
+</code></pre></div>
+<h2 id="raid-0"><strong>RAID</strong>-<strong>0</strong></h2>
+<p>RAID 0, также известный как <strong>striping</strong>, представляет собой метод организации дисковых массивов, который обеспечивает высокую производительность за счет распределения данных по нескольким жестким дискам. В отличие от других уровней RAID, RAID 0 не предлагает отказоустойчивости, что означает, что потеря любого из дисков приводит к утрате всех данных в массиве.</p>
+<p>Данные разбиваются на блоки фиксированной длины и записываются поочередно на каждый диск в массиве. Например, если в массиве два диска, первый блок данных будет записан на первый диск, второй блок — на второй диск, и так далее.</p>
+<h3 id="преимущества">Преимущества:</h3>
+<ul>
+<li><strong>Высокая производительность</strong>: RAID 0 обеспечивает максимальную скорость чтения и записи, так как операции выполняются параллельно на нескольких дисках.</li>
+<li><strong>Экономия пространства</strong>: Весь объем дисков используется для хранения данных без резервирования.</li>
+</ul>
+<h3 id="недостатки">Недостатки:</h3>
+<ul>
+<li><strong>Отказоустойчивость</strong>: Если один диск выходит из строя, все данные теряются. Это делает RAID 0 менее надежным для критически важных приложений.</li>
+</ul>
+<h3 id="применение">Применение</h3>
+<p>RAID 0 часто используется в ситуациях, где важна высокая производительность и скорость доступа к данным, например:
+- В игровых системах
+- В системах обработки видео и графики
+- В тестовых средах и для временных данных
+<img alt="" src="RAID0.png" /></p>
+<h3 id="реализация">Реализация</h3>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span>
+<span class="nf">RAID0_write</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disks</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">writeTo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Disks</span><span class="p">[</span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">];</span><span class="w">    </span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span><span class="w">  </span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">writeTo</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span><span class="w">    </span>
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="n">writeTo</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span><span class="w">    </span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span>
+<span class="nf">RAID0_read</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disks</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="p">{</span><span class="w">    </span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">readFrom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Disks</span><span class="p">[</span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span><span class="w">    </span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">readFrom</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="n">read</span><span class="p">(</span><span class="n">readFrom</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="raid-1"><strong>RAID-1</strong></h2>
+<p>RAID 1, известный как <strong>зеркалирование</strong>, представляет собой метод организации дисковых массивов, обеспечивающий высокую степень надежности данных за счет дублирования информации на двух и более дисках. В случае выхода из строя одного из дисков, данные остаются доступными на другом.</p>
+<p>В RAID 1 каждый диск содержит полную копию данных. Если в массиве два диска, то данные записываются одновременно на оба диска, создавая зеркальное отображение.</p>
+<h3 id="преимущества_1">Преимущества:</h3>
+<ul>
+<li><strong>Высокая надежность</strong>: При выходе из строя одного диска данные остаются доступными на другом.</li>
+<li><strong>Увеличенная скорость чтения</strong>: Чтение данных может происходить одновременно с обоих дисков, что повышает общую производительность.</li>
+</ul>
+<h3 id="недостатки_1">Недостатки:</h3>
+<ul>
+<li><strong>Высокая стоимость хранения</strong>: Требуется вдвое больше дискового пространства для хранения одной и той же информации.</li>
+<li><strong>Невысокая скорость записи</strong>: Запись данных может быть медленнее по сравнению с другими уровнями RAID, так как данные должны быть записаны на каждый диск.</li>
+</ul>
+<h3 id="применение_1">Применение</h3>
+<p>RAID 1 широко используется в ситуациях, где критически важна надежность хранения данных, например:
+- В серверах баз данных
+- В системах хранения для бизнеса
+- В домашних NAS (Network Attached Storage) для резервного копирования</p>
+<p><img alt="" src="RAID1.png" /></p>
+<h3 id="реализация_1">Реализация</h3>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span>
+<span class="nf">RAID1_write</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disks</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span><span class="w">    </span>
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span>
+<span class="nf">RAID1_read</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disks</span><span class="p">[</span><span class="mi">2</span><span class="p">]){</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">tmp</span><span class="p">[</span><span class="mi">4096</span><span class="p">];</span><span class="w">    </span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span><span class="w">    </span>
+<span class="w">    </span><span class="n">read</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span><span class="w">  </span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="n">read</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span><span class="w">      </span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">memcmp</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">       </span>
+<span class="w">        </span><span class="n">memcpy</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span><span class="w">     </span>
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span><span class="w"> </span>
+<span class="w">        </span><span class="n">write</span><span class="p">(</span><span class="n">Disks</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span><span class="w">     </span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="raid-2"><strong>RAID 2</strong></h2>
+<p>RAID 2 — это уровень RAID, который использует <strong>битовое чередование</strong> (striping) и коды исправления ошибок Хэмминга для повышения надежности данных. Хотя он редко используется на практике, его структура интересна для понимания.</p>
+<p>В RAID 2 данные разбиваются на отдельные биты и распределяются по нескольким дискам. Каждый бит данных хранится на отдельном диске, что позволяет достигать высокой скорости передачи данных. Для коррекции ошибок используются дополнительные диски, на которых хранятся коды Хэмминга.</p>
+<p>Пример распределения данных:
+- Данные разбиваются на биты и распределяются по дискам.
+- Каждый диск содержит один или несколько битов данных.
+- Дополнительные диски используются для хранения кодов Хэмминга, которые обеспечивают корректность данных.</p>
+<p>Таким образом, RAID 2 обеспечивает высокую скорость передачи данных и надежность за счет использования кодов исправления ошибок, хотя его сложность и стоимость ограничивают его применение в современных системах.</p>
+<h3 id="преимущества_2">Преимущества:</h3>
+<ul>
+<li>Высокая скорость передачи данных благодаря параллельному доступу к нескольким дискам.</li>
+<li>Возможность исправления одиночных ошибок и обнаружения двойных сбоев с помощью кодов Хэмминга.</li>
+</ul>
+<h3 id="недостатки_2">Недостатки:</h3>
+<ul>
+<li>Высокая стоимость из-за необходимости большого количества дисков (как минимум 7 для эффективного использования).</li>
+<li>Низкая скорость обработки запросов, что делает его неподходящим для систем, ориентированных на транзакции.</li>
+</ul>
+<p><img alt="" src="RAID2.png" /></p>
+<p>~~Вы не хотите видеть реализацию этого, а я не хочу её писать, на этом и сойдемся~~</p>
+<h2 id="raid-3"><strong>RAID-3</strong></h2>
+<p>RAID 3 — это уровень RAID, который использует <strong>байтовое чередование</strong> (striping) и <strong>выделенный диск для хранения информации о четности</strong> (parity disk). Этот уровень RAID обеспечивает высокую производительность при последовательных операциях чтения и записи, но может сталкиваться с проблемами при работе с множеством небольших запросов.</p>
+<p>Данные разбиваются на байты и распределяются по нескольким дискам, в то время как информация о четности хранится на отдельном диске. Минимальное количество дисков для RAID 3 — три.</p>
+<h3 id="преимущества_3">Преимущества:</h3>
+<ul>
+<li>Высокая скорость передачи данных при работе с большими файлами.</li>
+<li>Эффективность при последовательных операциях.</li>
+</ul>
+<h3 id="недостатки_3">Недостатки:</h3>
+<ul>
+<li>Выделенный диск для четности может стать узким местом при записи данных.</li>
+<li>Низкая производительность при работе с небольшими файлами из-за накладных расходов на байтовое чередование.</li>
+</ul>
+<p>Таким образом, RAID 3 обеспечивает высокую скорость передачи данных и надежность за счет использования выделенного диска для четности, однако его использование ограничено из-за проблем с производительностью при множественных запросах.</p>
+<p><img alt="" src="RAID3.png" /></p>
+<h3 id="реализация_2">Реализация</h3>
+<div class="highlight"><pre><span></span><code>Разговор по поводу RAID3-4-5 и метода записи в них
+*рассматриваем систему из 4х дисков и одного проверочного*
+
+Изначально проверочные полосы собираются, как сумма по модулю два всех полос той же горизонтали
+X = D1 xor D2 xor D3 xor D4
+
+В Replit-е изначально и в конспектах на Гите написаны такие функции записи в 3-4-5 рэйды, что для новой полосы (пусть новая будет D2_new) пересчёт проверочной полосы делается её полной пересборкой  с новым значением
+X_new = D1 xor D2_new xor D3 xor D4
+
+Правильнее же (хотя насколько правильнее, это вопрос сомнительный, по МашМашу - правильнее; точно быстрее в работе) делать обновление полосы, основываясь на особенностях операции ксора (сумма двух одинаковых элементов равна 0)
+X_new = X xor D2 xor D2_new
+
+Поэтому функций записи для данных RAID будет два - с методом пересборки и с методом обновления
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span>
+<span class="nf">write_RAID3</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Номер текущего диска</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_in_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// Смещение в диске</span>
+
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID3</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Делаем во всех дисках одинаковые сдвиги</span>
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">check_byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Если это наш диск, в него пишем </span>
+<span class="w">                </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">                </span><span class="n">check_byte</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// Ксорим информацию для проверочного диска</span>
+<span class="w">                </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// Из не наших дисков просто ксорим данные</span>
+<span class="w">            </span><span class="n">check_byte</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="kt">byte</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="mi">-1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">check_byte</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// Записываем сксоренный байт</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+
+<span class="kt">void</span>
+<span class="nf">write_RAID3_with_upd</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Номер текущего диска</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_in_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// Смещение в диске</span>
+
+
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">check_byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">check_byte</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// берём старый проверочный байт</span>
+<span class="w">        </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// берём старый байт</span>
+
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_CUR</span><span class="p">);</span><span class="w">                                        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_CUR</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">check_byte</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="kt">byte</span><span class="p">;</span><span class="w"> </span><span class="c1">// "удаляем" старое значение</span>
+<span class="w">        </span><span class="n">check_byte</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// "добавляем" новое значение</span>
+
+<span class="w">        </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// пишем байт в диск</span>
+<span class="w">        </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="mi">-1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">check_byte</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// Записываем сксоренный байт</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span>
+<span class="nf">read_RAID3</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Номер текущего диска</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_in_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// Смещение в диске</span>
+
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID3</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Делаем во всех дисках одинаковые сдвиги</span>
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">check_byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID3</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Если это наш диск, из него читаем </span>
+<span class="w">                </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">                </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="kt">byte</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// Из не наших дисков (и из проверочного тоже) просто ксорим данные</span>
+<span class="w">            </span><span class="n">check_byte</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="kt">byte</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">check_byte</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Если данные испорчены</span>
+<span class="w">            </span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">check_byte</span><span class="p">;</span><span class="w"> </span><span class="c1">//Исправляем у себя</span>
+<span class="w">            </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_CUR</span><span class="p">);</span>
+<span class="w">            </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// И в диске</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="raid-4"><strong>RAID-4</strong></h2>
+<p>~~Боже, дай мне сил, я не понимаю, чем отличаются друг от друга RAID-3 и RAID-4.~~</p>
+<p>RAID 4 — это уровень RAID, который использует <strong>блочное чередование</strong> (striping) и <strong>выделенный диск для хранения информации о четности</strong>. Это позволяет обеспечить высокую производительность чтения данных, но может привести к проблемам с производительностью при записи.</p>
+<p>Данные разбиваются на блоки и распределяются по нескольким дискам, в то время как информация о четности хранится на отдельном диске. Это позволяет выполнять параллельные операции чтения.</p>
+<h3 id="преимущества_4">Преимущества</h3>
+<ul>
+<li>Высокая скорость чтения больших объемов данных.</li>
+<li>Высокая производительность при интенсивных запросах на чтение.</li>
+<li>Низкие накладные расходы для реализации избыточности.</li>
+</ul>
+<h3 id="недостатки_4">Недостатки:</h3>
+<ul>
+<li>Запись данных может быть медленной из-за необходимости обновления диска с четностью, что приводит к блокировкам.</li>
+<li>Меньшая гибкость по сравнению с RAID 5, где информация о четности распределяется по всем дискам.</li>
+</ul>
+<p>Таким образом, RAID 4 обеспечивает высокую скорость чтения и надежность за счет использования выделенного диска для четности, но его производительность может снижаться при записи данных.</p>
+<p><img alt="" src="RAID4.png" /></p>
+<h3 id="реализация_3">Реализация</h3>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span>
+<span class="nf">write_RAID4</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Номер текущего диска</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_in_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// Смещение в диске</span>
+
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="p">][</span><span class="n">Block_Size</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Делаем во всех информационных дисках одинаковые сдвиги и читаем из них</span>
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">num_of_disk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// В наш диск предварительно пишем новые данные</span>
+<span class="w">            </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="n">Block_Size</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_CUR</span><span class="p">);</span><span class="w"> </span><span class="c1">// Мы же при записи сдвинули указатель, возвращаем в начало строки его</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Читаем из информационных дисков</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// В проверочный диск собираем ксор данных (да, побайтово, а по-другому никак, ксор не умеет в строки)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Записываем итог в проверочный диск</span>
+<span class="p">}</span>
+
+<span class="kt">void</span>
+<span class="nf">write_RAID4_with_upd</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Номер текущего диска</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_in_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// Смещение в диске</span>
+
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="n">Block_Size</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Читаем проверочную информацию</span>
+<span class="w">    </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Читаем старую запись</span>
+
+<span class="w">    </span><span class="c1">// Мы же при записи сдвинули указатель, возвращаем в начало строки его</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="n">Block_Size</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_CUR</span><span class="p">);</span><span class="w"> </span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="n">Block_Size</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_CUR</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// В проверочном диске удаляем старую запись (да, побайтово, а по-другому никак, ксор не умеет в строки)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// Добавляем новую запись</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Записываем новую информацию</span>
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Записываем итог в проверочный диск    </span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span>
+<span class="nf">read_RAID4</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Номер текущего диска</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_in_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// Смещение в диске</span>
+
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="p">][</span><span class="n">Block_Size</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID4</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Делаем во всех дисках одинаковые сдвиги и читаем из них</span>
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">num_of_disk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// В наш диск читаем сразу в буфер</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Для остальных дисков читаем в чек-массив</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// собираем проверчную информацию</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID4</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">num_of_disk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// наш диск игнорим</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// На место нашего диска в чек-памяти собираем точно корректную версию (по ксорам всех остальных)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">memcmp</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Если данные испорчены</span>
+<span class="w">        </span><span class="n">memcpy</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Исправляем у себя</span>
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">        </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// И в диске</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="raid-5"><strong>RAID-5</strong></h2>
+<p>RAID 5 — это уровень RAID, который использует <strong>блочное чередование</strong> (striping) с <strong>распределенной четностью</strong>. Это позволяет обеспечить как высокую производительность, так и надежность данных, позволяя восстанавливать информацию в случае сбоя одного из дисков.</p>
+<p>Данные разбиваются на блоки и распределяются по нескольким дискам, при этом информация о четности хранится не на одном диске, а распределяется между всеми дисками массива. Это требует минимум трех дисков для работы.</p>
+<h3 id="преимущества_5">Преимущества:</h3>
+<ul>
+<li>Высокая скорость чтения данных.</li>
+<li>Устойчивость к сбоям: при выходе из строя одного диска данные могут быть восстановлены с использованием информации о четности.</li>
+<li>Эффективное использование пространства: только один диск используется для хранения четности.</li>
+</ul>
+<h3 id="недостатки_5">Недостатки:</h3>
+<ul>
+<li>Запись может быть медленнее, чем в RAID 0, из-за необходимости вычисления и записи четности.</li>
+<li>Производительность может снижаться при частых операциях записи.</li>
+</ul>
+<p>Таким образом, RAID 5 обеспечивает высокую производительность и надежность благодаря распределенной четности, что позволяет эффективно восстанавливать данные при сбое одного из дисков.</p>
+<p><img alt="" src="RAID5.png" /></p>
+<h3 id="реализация_4">Реализация</h3>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">disk_num</span><span class="p">(</span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">((</span><span class="n">num</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">shift</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span>
+<span class="p">}</span>
+<span class="c1">// Полосы левее проверочной остались в своём диске, полосы правее - уехали в следующий</span>
+
+<span class="kt">void</span>
+<span class="nf">write_RAID5</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Номер текущего диска</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_in_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// Смещение в диске</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">((</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID5</span><span class="p">);</span><span class="w"> </span><span class="c1">// То, в какой диск переехала проверочная полоса </span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="p">][</span><span class="n">Block_Size</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Делаем во всех информационных дисках одинаковые сдвиги и читаем из них</span>
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">num_of_disk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// В наш диск предварительно пишем новые данные</span>
+<span class="w">            </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="o">-</span><span class="n">Block_Size</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_CUR</span><span class="p">);</span><span class="w"> </span><span class="c1">// Мы же при записи сдвинули указатель, возвращаем в начало строки его</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Читаем из информационных дисков (При этом в чек-массиве (второй параметр) у нас записывается без странных сдвигов; информационные  - первые массивы, проверочный - последний)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// В проверочный диск собираем ксор данных (да, побайтово, а по-другому никак, ксор не умеет в строки)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">shift</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">shift</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Записываем итог в проверочный диск</span>
+<span class="p">}</span>
+
+<span class="kt">void</span>
+<span class="nf">write_RAID5_with_upd</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Номер текущего диска</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_in_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// Смещение в диске</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">((</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID5</span><span class="p">);</span><span class="w"> </span><span class="c1">// То, в какой диск переехала проверочная полоса </span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="n">Block_Size</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">num_of_disk</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">shift</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">shift</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Читаем проверочную информацию</span>
+<span class="w">    </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">num_of_disk</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Читаем старую запись</span>
+
+<span class="w">    </span><span class="c1">// Мы же при записи сдвинули указатель, возвращаем в начало строки его</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">shift</span><span class="p">],</span><span class="w"> </span><span class="o">-</span><span class="n">Block_Size</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_CUR</span><span class="p">);</span><span class="w"> </span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">num_of_disk</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="o">-</span><span class="n">Block_Size</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_CUR</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// В проверочном диске удаляем старую запись (да, побайтово, а по-другому никак, ксор не умеет в строки)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// Добавляем новую запись</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">num_of_disk</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Записываем новую информацию</span>
+<span class="w">    </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">shift</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffer</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Записываем итог в проверочный диск</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">disk_num</span><span class="p">(</span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">((</span><span class="n">num</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">shift</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span>
+<span class="p">}</span>
+
+<span class="kt">void</span>
+<span class="nf">read_RAID5</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Disk</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_of_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">//Номер текущего диска</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">num_in_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Block_Size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// Смещение в диске</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">shift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">((</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID5</span><span class="p">);</span><span class="w"> </span><span class="c1">// То, в какой диск переехала проверочная полоса </span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID4</span><span class="p">][</span><span class="n">Block_Size</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Делаем во всех дисках одинаковые сдвиги и читаем из них</span>
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">num_of_disk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// В наш диск читаем сразу в буфер</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Для остальных дисков читаем в чек-массив</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">//проверочный диск обрабатываем отдельно, он формуле в макросе не подчиняется</span>
+<span class="w">    </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">shift</span><span class="p">],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">    </span><span class="n">read</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">shift</span><span class="p">],</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">NUM_OF_DISKS_RAID5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span>
+
+
+<span class="w">    </span><span class="c1">// собираем проверчную информацию</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NUM_OF_DISKS_RAID5</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">num_of_disk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="c1">// наш диск игнорим</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="c1">// На место нашего диска в чек-памяти собираем точно корректную версию (по ксорам всех остальных)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">memcmp</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Если данные испорчены</span>
+<span class="w">        </span><span class="n">memcpy</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// Исправляем у себя</span>
+<span class="w">        </span><span class="n">lseek</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">num_of_disk</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">num_in_disk</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
+<span class="w">        </span><span class="n">write</span><span class="p">(</span><span class="n">Disk</span><span class="p">[</span><span class="n">disk_num</span><span class="p">(</span><span class="n">num_of_disk</span><span class="p">,</span><span class="w"> </span><span class="n">shift</span><span class="p">)],</span><span class="w"> </span><span class="n">check_buffers</span><span class="p">[</span><span class="n">num_of_disk</span><span class="p">],</span><span class="w"> </span><span class="n">Block_Size</span><span class="p">);</span><span class="w"> </span><span class="c1">// И в диске</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>~~Кто может, помолитесь за то, чтобы этого у вас не было~~</p>
+<h2 id="raid-6"><strong>RAID-6</strong></h2>
+<p>RAID 6 — это уровень RAID, который использует <strong>блочное чередование</strong> (striping) с <strong>двойной четностью</strong>. Это позволяет обеспечить высокую степень надежности, позволяя системе восстанавливать данные даже в случае одновременного выхода из строя двух дисков.</p>
+<p>Данные разбиваются на блоки и распределяются по нескольким дискам, при этом для каждого блока данных создаются два блока четности. Это требует минимум четырех дисков.</p>
+<h3 id="преимущества_6">Преимущества:</h3>
+<ul>
+<li>Высокая устойчивость к сбоям: RAID 6 может пережить выход из строя двух дисков одновременно.</li>
+<li>Высокая скорость чтения данных благодаря параллельному доступу к нескольким дискам.</li>
+</ul>
+<h3 id="недостатки_6">Недостатки:</h3>
+<ul>
+<li>Запись данных может быть медленнее, чем в RAID 5, из-за необходимости вычисления двух блоков четности.</li>
+<li>Более сложная реализация и высокая стоимость из-за необходимости большего количества дисков.</li>
+</ul>
+<p>Таким образом, RAID 6 обеспечивает высокую надежность и производительность благодаря двойной четности, что позволяет восстанавливать данные даже при выходе из строя двух дисков.</p>
+<p><img alt="" src="RAID6.png" />
+~~Если вас это хоть где-то реализовывать заставят, сама лично на этих людей порчу на понос наведу~~</p>
+<p>Кто все-таки дочитал это до конца, скиньте мне в лс что-нибудь приятное что-ли, можете стикер любимый, я порадуюсь &lt;3</p>
+<p>Вы большие молодцы, у вас все обязательно получится и помните, что ни коллоквиум, ни экзамен не страшные, со всем разберемся &lt;3</p>
+<p>Всех люблю и целую &lt;3</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Скопировано в буфер","clipboard.copy":"Копировать в буфер","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Ещё 1 на этой странице","search.result.more.other":"Ещё # на этой странице","search.result.none":"Совпадений не найдено","search.result.one":"Найдено 1 совпадение","search.result.other":"Найдено совпадений: #","search.result.placeholder":"Начните печатать для поиска","search.result.term.missing":"Отсутствует","select.version":"Выберите версию"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../../javascripts/mathjax-config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

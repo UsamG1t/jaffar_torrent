@@ -1,0 +1,4012 @@
+
+
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical materials for learning Operating Systems">
+      
+      
+      
+        <link rel="canonical" href="https://usamg1t.github.io/jaffar_torrent/Tasks/%D0%9F%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D0%B8%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87.html">
+      
+      
+      
+      
+        <link rel="prev" href="./%D0%9B%D0%B0%D0%B9%D1%84%D1%85%D0%B0%D0%BA%D0%B8%20%D0%BA%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%D0%BC.html">
+      
+      
+        <link rel="next" href="./%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%D1%8B.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Подборки задач - Anthology of Operating Systems</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Перейти к содержанию
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../index.html" title="Anthology of Operating Systems" class="md-header__button md-logo" aria-label="Anthology of Operating Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Навигация</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Anthology of Operating Systems
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Подборки задач
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Поиск</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Поиск">
+  <button type="button" class="md-search__button">
+    Поиск
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Anthology of Operating Systems" class="md-nav__button md-logo" aria-label="Anthology of Operating Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Anthology of Operating Systems
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  README
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Intro.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Intro
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Articles
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Articles
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  00 C bases
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  00 C bases
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/00_C_bases/%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D1%8B%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B2%D0%B8%D0%BD%D1%83%D1%82%D0%BE%D0%B9%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%20%D0%AF%D0%9F%20%D0%A1%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  include
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 Multiprocess Programming
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  01 Multiprocess Programming
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/01_Multiprocess_Programming/%D0%9F%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B%20%D0%B8%20%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BD%D0%BE%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Процессы и многопроцессное программирование
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 Multithreading Programming
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  02 Multithreading Programming
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/02_Multithreading_Programming/%D0%9B%D0%B5%D0%B3%D0%BA%D0%BE%D0%B2%D0%B5%D1%81%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B%20%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D0%BD%D0%B8%D1%82%D1%8F%D1%85.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Легковесные процессы и программирование на нитях
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 OSI TCP IP Sockets
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  03 OSI TCP IP Sockets
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/03_OSI_TCP-IP_Sockets/%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Организация сетевого взаимодействия
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/03_OSI_TCP-IP_Sockets/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82%D1%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Сокеты
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 RAID
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  04 RAID
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/04_RAID/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20RAID.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Системы хранения данных RAID
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 Virtual Memory
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  05 Virtual Memory
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/05_Virtual_Memory/%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B%20%D0%B2%D0%B8%D1%80%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Особенности структуры виртуальной памяти
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 FileSystems
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  06 FileSystems
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/06_FileSystems/From_00_Theory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  From 00 Theory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/06_FileSystems/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловых систем
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 Shell Engine
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  07 Shell Engine
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/07_Shell_Engine/%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BD%D0%BE%D0%B9%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20Shell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Особенности процессной работы командной оболочки Shell
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tasks
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tasks
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./Mutation_tasks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Мутационные задачи по ОС
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./Test_20251109.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Test 20251109
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%B4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Задачи на код
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Задачи
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%9B%D0%B0%D0%B9%D1%84%D1%85%D0%B0%D0%BA%D0%B8%20%D0%BA%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%D0%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Лайфхаки к задачам
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Подборки задач
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="%D0%9F%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D0%B8%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Подборки задач
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2025
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2025">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2024
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2024">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 7
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2023" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2023
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2023">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2022" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2022
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2022">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-7_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 7
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 8
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 9
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 10
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2021" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2021
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2021">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2019" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2019
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2019">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2018" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2018
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2018">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2017" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2017
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2017">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2016" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2016
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2016">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1-вариант-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1 (вариант 1)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2-вариант-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2 (вариант 1)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3-вариант-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3 (вариант 1)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-1-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-7-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 7 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-8-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 8 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2014" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2014
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2014">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-7_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 7
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-8_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 8
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-9_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 9
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%D1%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Тренировочные наборы
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SpeedSelfWork
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  SpeedSelfWork
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var1_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var2_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var3_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var4_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 4
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var5_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 5
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var6_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 6
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var7_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 7
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var8_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 8
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2025
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2025">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2024
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2024">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 7
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2023" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2023
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2023">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2022" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2022
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2022">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-7_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 7
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 8
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 9
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 10
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2021" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2021
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2021">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2019" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2019
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2019">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2018" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2018
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2018">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2017" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2017
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2017">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2016" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2016
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2016">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1-вариант-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1 (вариант 1)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2-вариант-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2 (вариант 1)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3-вариант-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3 (вариант 1)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-1-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-7-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 7 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-8-сборник" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 8 (сборник)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2014" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2014
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2014">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#задание-1_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-2_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-3_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-4_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-5_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-6_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-7_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 7
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-8_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 8
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#задание-9_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Задание 9
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+  <h1>Подборки задач</h1>
+
+<h2 id="2025">2025</h2>
+<p>В программах считаем, что все системные вызовы отрабатывают успешно, подключение заголовочных файлов разрешено не указывать.</p>
+<p>Во всех программах (если не оговорено иное) считаем один байт равным 8 битам, <code>sizeof(char) = 1</code>, <code>sizeof(int) = 4</code>, <code>sizeof(unsigned int) = 4</code>.</p>
+<h3 id="задание-1">Задание 1</h3>
+<p><em>Реализовать на языке Си программу.</em></p>
+<p>В аргументах командной строки передается некоторая последовательность целых чисел произвольной длины
+(не менее двух элементов, все числа по модулю не превосходят 1000000). Программа находит и выводит на
+стандартный поток вывода два числа через пробел – значение минимального элемента из чисел,
+стоящих в последовательности на нечетных позициях, и значение максимального элемента из чисел,
+стоящих на четных позициях. Считаем, что нумерация чисел указанной последовательности из командной
+строки начинается с единицы.</p>
+<h3 id="задание-2">Задание 2</h3>
+<p>Реализовать на языке Си функцию <code>void view_IP(const unsigned char *bytes)</code>, принимающую в качестве параметра
+указатель на область памяти из 4-х байтов, составляющих некоторый IPv4 адрес. Функция анализирует данный
+IPv4 адрес и печатает на стандартный поток вывода строку вида (без кавычек):
+<code>&lt;Класс сети&gt;: &lt;Номер сети&gt;:&lt;Номер хоста&gt;</code>, – для IPv4 адресов с классом сети A, B или C.
+Для IPv4 адресов всех других классов печатается: «Специальный класс». На машине-исполнителе программы
+используется сетевой порядок байтов (Big Endian).</p>
+<p>Пример вывода программы (без кавычек): «А:1:1».</p>
+<h3 id="задание-3">Задание 3</h3>
+<p><em>Реализовать на языке Си программу.</em></p>
+<p>В аргументе командной строки передается полный путь до существующего регулярного файла. Процесс-родитель открывает
+файл, порождает сыновий процесс и связывается с ним посредством неименованного канала. Процесс-сын использует
+унаследованный от отца файловый дескриптор для определения размера открытого файла в байтах и передает это значение
+отцу через неименованный канал. Процесс-отец выводит полученное от сына значение на стандартный поток вывода, ждет
+завершения сына и завершается сам.</p>
+<p>Считаем, что процессы обладают достаточными правами доступа к файлу.</p>
+<h3 id="задание-4">Задание 4</h3>
+<p>В 64-разрядной вычислительной системе по адресу А размещено целое число (размером 8 байт) со значением, составляющим
+последовательность символов в виде константы GNULINUX. Указать побайтовое содержимое машинного слова для архитектуры
+с прямым порядком байт (Big Endian) и архитектуры с обратным порядком (Little Endian).</p>
+<h3 id="задание-5">Задание 5</h3>
+<p>Описать алгоритм выбора кластера файловой системы FFS для размещения нового каталога.</p>
+<h3 id="задание-6">Задание 6</h3>
+<p>Какие аппаратные средства для сглаживания дисбаланса скоростей ЦП и ОЗУ применяются в ВС?</p>
+<h2 id="2024">2024</h2>
+<p>В программах считается, что все системные вызовы отрабатывают успешно, подключение заголовочных файлов разрешено не указывать.</p>
+<h3 id="задание-1_1">Задание 1</h3>
+<p>В 32-разрядной вычислительной системе используется 16-сегментная модель организации памяти. Описать необходимые структуры данных
+и реализовать на языке Cи функцию, реализующую преобразование виртуального адреса, заданного первым параметром, в физический
+(возвращается как результат функции). Таблица сегментов в виде массива структур передается во втором параметре, размер
+виртуального и физического адреса равен 32 бита. При обнаружении ошибки преобразования адреса завершить программу с кодом 13.</p>
+<h3 id="задание-2_1">Задание 2</h3>
+<p>В файловой системе учет свободных блоков реализован на основе битового массива, общее число блоков ФС равно <code>NUM_BLOCKS</code>.
+Реализовать на языке Cи функцию, возвращающую номер свободного блока ФС, ближайшего к номеру блока, заданного в виде первого
+параметра функции. Второй параметр функции - указатель на битовый массив, представленный в виде массива байт.
+В случае отсутствия свободных блоков возвращается -1.</p>
+<h3 id="задание-3_1">Задание 3</h3>
+<p><em>Реализовать на языке Си программу «двухпроцессный будильник».</em></p>
+<p>Процесс порождает один сыновий процесс и затем:
+ + Родительский процесс — через заданные константой промежутки времени отсылает сыновьему процессу сигнал таймера.
+ + Сыновий процесс: ожидает ввода непустой строки со стандартного ввода, печатая при этом на стандартный вывод напоминание «жду ввода:» при поступлении каждого сигнала таймера; после ввода непустой строки печатает подтверждение, посылает родительскому процессу сигнал завершения и завершается сам.</p>
+<h3 id="задание-4_1">Задание 4</h3>
+<p>Что будет выведено на экран? Если возможны несколько вариантов – привести все. Кратко обосновать ответ.</p>
+<div class="highlight"><pre><span></span><code><span class="n">pthread_mutex_t</span><span class="w"> </span><span class="n">mt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PTHREAD_MUTEX_INITIALIZER</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="nf">fn</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">mt</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="kt">int</span><span class="o">*</span><span class="p">)</span><span class="n">arg</span><span class="p">);</span>
+<span class="w">    </span><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">mt</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">pthread_t</span><span class="w"> </span><span class="n">th_id</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">mt</span><span class="p">);</span>
+<span class="w">    </span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">th_id</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">fn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="n">i</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">th_id</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">fn</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="задание-5_1">Задание 5</h3>
+<p>В вычислительной системе используется оперативная память с характеристиками <span class="arithmatex">\(t_{access}\)</span> (время доступа)
+и <span class="arithmatex">\(t_{cycle}\)</span> (длительность цикла памяти). Каковы будут оценки времени, необходимого для чтения 5
+последовательно идущих ячеек памяти, для каждой из трех моделей реализации ОЗУ:</p>
+<p>а) без расслоения памяти;</p>
+<p>б) с расслоением памяти на 4 банка и одним общим контроллером;</p>
+<p>в) с расслоением памяти на 4 банка и независимыми контроллерами каждого банка.</p>
+<h3 id="задание-6_1">Задание 6</h3>
+<p>В 32-разрядной вычислительной системе по адресу А размещено целое число (размером 4 байт) со значением,
+составляющим последовательность символов в виде константы UNIX. Указать побайтовое содержимое машинного
+слова для архитектуры с прямым порядком байт (big-endian) и архитектуры с обратным порядком (little-endian).</p>
+<h3 id="задание-7">Задание 7</h3>
+<p>На примере файловой системы Ext4 Linux описать пошаговый алгоритм поиска индексного дескриптора для
+существующего файла с абсолютным путём «/Dir1/Dir2/File». Проверка прав доступа опущена.</p>
+<h2 id="2023">2023</h2>
+<h3 id="задание-1_2">Задание 1</h3>
+<p>Реализовать на языке Си функцию, эмулирующую запись блока размером 4096 байт в устройство RAID4,
+состоящее из 5-и дисков. Полоса в данном RAID4 равна блоку. Диски, составляющие RAID4, эмулируются
+доступными регулярными файлами. Функция принимает 3 параметра: <code>unsigned int N</code> – номер полосы данных
+в устройстве RAID4 (нумерация с нуля); <code>char* buf</code> – указатель на содержимое записываемой полосы (блока);
+<code>int Disks[5]</code> – массив файловых дескрипторов, эмулирующих RAID4 (<code>Disks[0]</code> – дескриптор файла, эмулирующего
+нулевой диск данных RAID4, … <code>Disks[4]</code> – дескриптор файла, эмулирующего диск четности RAID4).
+Считаем, что параметры корректны, все системные вызовы отрабатывают без ошибок. Заголовочные файлы подключать не нужно.</p>
+<h3 id="задание-2_2">Задание 2</h3>
+<p>Реализовать на языке Си функцию, определяющую принадлежность дискового блока с заданным номером конкретному файлу в
+файловой системе System V. Функция принимает 4 параметра: <code>unsigned int blockNum</code> – номер целевого блока
+(нумерация с нуля); <code>unsigned int* pBlocks</code> – указатель на массив адресов блоков файла в области ИД файла;
+<code>unsigned long size</code> – размер файла в байтах; <code>int fdFS</code> – файловый дескриптор открытого файла, который эмулирует
+содержимое блоков файловой системы (начало файла – начало нулевого блока файлов ФС и т.д.). Функция возвращает 1,
+если блок blockNum принадлежит файлу, массив адресов блоков которого описан в pBlocks. 0 – в противном случае.
+Считаем, что размер блока = 1024 байта, размеры целочисленных типов не указаны, параметры корректны, все системные
+вызовы отрабатывают без ошибок. Заголовочные файлы подключать не нужно.</p>
+<h3 id="задание-3_2">Задание 3</h3>
+<p>Кратко перечислить отличия использования двоичного семафора Дейкстры от использования мьютексов.</p>
+<h3 id="задание-4_2">Задание 4</h3>
+<p>При удовлетворении каких требований к компьютеру обеспечивается наивысшая эффективность использования ОЗУ с расслоением?</p>
+<h3 id="задание-5_2">Задание 5</h3>
+<p>Предположим, в 32-разрядном компьютере используется двухуровневая таблица страниц. Таблица первого уровня содержит
+4096 записей. Таблицы второго уровня имеют размер 1024 записи каждая. Какое предельное количество страниц можно
+представить в данной системе адресации? Ответ можно представить в виде степени 2.</p>
+<h2 id="2022">2022</h2>
+<h3 id="задание-1_3">Задание 1</h3>
+<p>В ОЗУ 16-разрядного компьютера используется контроль целостности данных по четности.
+Описать возможную структуру ячейки памяти и ее побитовое содержимое для случая
+хранения в машинном слове восьмеричного числа <span class="arithmatex">\(35735_8\)</span>.</p>
+<hr />
+<p>В ОЗУ 16-разрядного компьютера используется контроль целостности данных по четности.
+Описать возможную структуру ячейки памяти и ее побитовое содержимое для случая
+хранения в машинном слове четверичного числа <span class="arithmatex">\(1033231_4\)</span>.</p>
+<h3 id="задание-2_3">Задание 2</h3>
+<p>Пусть дано четверичное число <span class="arithmatex">\(123123_4\)</span>, являющееся адресом оперативной памяти, расслоенной по 8 банкам. Банку с каким номером принадлежит заданный адрес?</p>
+<hr />
+<p>Пусть дано восьмеричное число <span class="arithmatex">\(125432_8\)</span>, являющееся адресом оперативной памяти, расслоенной по 8 банкам. Банку с каким номером принадлежит заданный адрес?</p>
+<h3 id="задание-3_3">Задание 3</h3>
+<p>Пусть некоторый процесс с pid= X породил два сыновних процесса с pid=Y и pid=Z, реализованный программой на Си:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="cm">/* pid=X */</span>
+<span class="p">{</span><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pid</span><span class="o">=</span><span class="n">getpid</span><span class="p">();</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fork</span><span class="p">()</span><span class="o">==</span><span class="mi">0</span><span class="p">){</span><span class="w"> </span><span class="cm">/* pid=Y */</span>
+<span class="w">          </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">"%d %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="n">getpid</span><span class="p">());</span>
+<span class="w">          </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fork</span><span class="p">()</span><span class="o">==</span><span class="mi">0</span><span class="p">){</span><span class="w"> </span><span class="cm">/* pid=Z */</span>
+<span class="w">          </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">getppid</span><span class="p">());</span>
+<span class="w">          </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Считаем, что printf работает атомарно без буферизации и обращения ко всем системным вызовам
+срабатывают успешно, заголовочные файлы опущены. Перечислить все возможные комбинации значений,
+которые попадут на стандартное устройство вывода в результате выполнения данной программы.</p>
+<hr />
+<p>Пусть некоторый процесс с pid=F породил два сыновних процесса с pid=A и pid=B, реализованный программой на Си:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="cm">/* pid=F */</span>
+<span class="p">{</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fork</span><span class="p">()</span><span class="o">==</span><span class="mi">0</span><span class="p">){</span><span class="w"> </span><span class="cm">/* pid=A */</span>
+<span class="w">          </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">"%d %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">getpid</span><span class="p">(),</span><span class="n">getppid</span><span class="p">());</span>
+<span class="w">          </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fork</span><span class="p">()</span><span class="o">==</span><span class="mi">0</span><span class="p">){</span><span class="w"> </span><span class="cm">/* pid=B */</span>
+<span class="w">          </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">getpid</span><span class="p">());</span>
+<span class="w">          </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Считаем, что printf работает атомарно без буферизации и обращения ко всем системным вызовам
+срабатывают успешно, заголовочные файлы опущены. Перечислить все возможные комбинации значений,
+которые попадут на стандартное устройство вывода в результате выполнения данной программы.</p>
+<h3 id="задание-4_3">Задание 4</h3>
+<p>Что будет выведено в стандартный поток вывода? Привести все возможные варианты ответа.
+Считаем, что обращение ко всем системным вызовам срабатывает успешно, а printf
+работает атомарно и без буферизации. Подключение заголовочных файлов опущено.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="w"> </span><span class="p">()</span>
+<span class="p">{</span><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span><span class="w"> </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">x</span><span class="p">[]</span><span class="o">=</span><span class="s">"01</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fork</span><span class="p">()){</span>
+<span class="w">         </span><span class="n">puts</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">x</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">         </span><span class="n">wait</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="o">&amp;</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">         </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">x</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">         </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">x</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">         </span><span class="n">puts</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<p>Что будет выведено в стандартный поток вывода? Привести все возможные варианты ответа.
+Считаем, что обращение ко всем системным вызовам срабатывает успешно, а printf
+работает атомарно и без буферизации. Подключение заголовочных файлов опущено.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="w"> </span><span class="p">()</span>
+<span class="p">{</span><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span><span class="w"> </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">x</span><span class="p">[]</span><span class="o">=</span><span class="s">"01</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fork</span><span class="p">()){</span>
+<span class="w">         </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">x</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">         </span><span class="n">wait</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="o">&amp;</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">         </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">x</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">         </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">x</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">  </span><span class="n">puts</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="задание-5_3">Задание 5</h3>
+<p>Дана файловая система, имеющая организацию в виде связного списка.
+Пусть ссылка в файловом блоке занимает 4 байта, а размер файлового блока равен 1024 байтам.
+Пусть некоторый файл из данной файловой системы содержит текстовую информацию
+(последовательность байтов, содержащих коды символов). За какое минимальное количество обменов
+можно прочесть часть текста с 2047 символа до 5172 символа (нумерация символов в тексте начинается с 1).</p>
+<hr />
+<p>Дана файловая система, имеющая организацию в виде связного списка.
+Пусть ссылка в файловом блоке занимает 4 байта, а размер файлового блока равен 1024 байтам.
+Пусть некоторый файл из данной файловой системы содержит текстовую информацию
+(последовательность байтов, содержащих коды символов). За какое минимальное количество обменов
+можно прочесть часть текста с 3000 символа до 3050 символа (нумерация символов в тексте начинается с 1).</p>
+<h3 id="задание-6_2">Задание 6</h3>
+<p>Пусть в 32-разрядном компьютере используется страничная память с двухуровневой таблицей страниц.
+Размер страницы 4096 байт. Таблица страниц первого уровня (внешняя) содержит 8192 записи.
+Определить размер каждой таблицы второго уровня.</p>
+<hr />
+<p>Пусть в 32-разрядном компьютере используется страничная память с двухуровневой таблицей страниц.
+Размер страницы 1024 байта. Каждая таблица второго уровня состоит из 512 записей.
+Сколько записей содержит таблица страниц первого уровня (внешняя)?</p>
+<h3 id="задание-7_1">Задание 7</h3>
+<p>Что будет выведено на экран? Если возможны несколько вариантов – привести все.
+Предполагается, что обращение к функции вывода на экран срабатывает атомарно и без буферизации.
+Все системные вызовы срабатывают успешно. Подключение заголовочных файлов опущено.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">      </span><span class="kt">pid_t</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span>
+<span class="w">      </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">      </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">      </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fork</span><span class="p">())</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
+<span class="w">             </span><span class="n">kill</span><span class="p">(</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">SIGKILL</span><span class="p">);</span>
+<span class="w">             </span><span class="n">wait</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<span class="w">             </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">             </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
+<span class="w">             </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<p>Что будет выведено на экран? Если возможны несколько вариантов – привести все.
+Предполагается, что обращение к функции вывода на экран срабатывает атомарно и без буферизации.
+Все системные вызовы срабатывают успешно. Подключение заголовочных файлов опущено.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">     </span><span class="kt">pid_t</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">     </span><span class="kt">char</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"abc"</span><span class="p">;</span>
+<span class="w">     </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">     </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fork</span><span class="p">())</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">           </span><span class="n">write</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">=</span><span class="sc">'f'</span><span class="p">;</span>
+<span class="w">           </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">=</span><span class="sc">'s'</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">           </span><span class="n">kill</span><span class="p">(</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">SIGKILL</span><span class="p">);</span>
+<span class="w">          </span><span class="n">wait</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="n">write</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="задание-8">Задание 8</h3>
+<p>Что будет выведено на экран? Если возможны несколько вариантов – привести все.
+Предполагается, что обращение к функции вывода на экран срабатывает атомарно и без буферизации.
+Все системные вызовы срабатывают успешно. Подключение заголовочных файлов опущено.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="sc">'x'</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">fd2</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">     </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">     </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd2</span><span class="p">);</span>
+<span class="w">     </span><span class="k">if</span><span class="p">(</span><span class="n">fork</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">putchar</span><span class="p">(</span><span class="sc">'d'</span><span class="p">);</span>
+<span class="w">          </span><span class="n">read</span><span class="p">(</span><span class="n">fd2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">putchar</span><span class="p">(</span><span class="sc">'b'</span><span class="p">);</span>
+<span class="w">          </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="n">putchar</span><span class="p">(</span><span class="sc">'a'</span><span class="p">);</span>
+<span class="w">     </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">     </span><span class="n">putchar</span><span class="p">(</span><span class="sc">'c'</span><span class="p">);</span>
+<span class="w">     </span><span class="n">write</span><span class="p">(</span><span class="n">fd2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">     </span><span class="n">wait</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">     </span><span class="n">putchar</span><span class="p">(</span><span class="sc">'f'</span><span class="p">);</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="p">}</span>
+</code></pre></div>
+<hr />
+<p>Что будет выведено на экран? Если возможны несколько вариантов – привести все.
+Предполагается, что обращение к функции вывода на экран срабатывает атомарно и без буферизации.
+Все системные вызовы срабатывают успешно. Подключение заголовочных файлов опущено.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">     </span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="sc">'d'</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">fd2</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">     </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">     </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd2</span><span class="p">);</span>
+<span class="w">     </span><span class="k">if</span><span class="p">(</span><span class="n">fork</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"3"</span><span class="p">);</span>
+<span class="w">          </span><span class="n">read</span><span class="p">(</span><span class="n">fd2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"1"</span><span class="p">);</span>
+<span class="w">          </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"0"</span><span class="p">);</span>
+<span class="w">     </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"2"</span><span class="p">);</span>
+<span class="w">     </span><span class="n">write</span><span class="p">(</span><span class="n">fd2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">     </span><span class="n">wait</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">     </span><span class="n">printf</span><span class="p">(</span><span class="s">"4"</span><span class="p">);</span>
+
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="задание-9">Задание 9</h3>
+<p>Пусть в операционной системе используется файловая система, использующая FAT.
+Для представления номера блока в системе используется беззнаковое целое. Описать функцию,
+которая по номеру начального блока файла определяет размер файла в блоках. Функция принимает
+в качестве параметров номер начального блока файла и указатель на область памяти, в которой находится FAT.</p>
+<hr />
+<p>Пусть в операционной системе используется файловая система, использующая FAT.
+Для представления номера блока в системе используется беззнаковое целое. Описать функцию,
+которая по номеру начального блока файла определяет размер файла в блоках. Функция принимает
+в качестве параметров номер начального блока файла и указатель на область памяти, в которой находится FAT.</p>
+<h3 id="задание-10">Задание 10</h3>
+<p>Описать на языке Си функцию преобразования 32-разрядного виртуального адреса в 32-разрядный физический адрес
+с использованием прямой таблицы страниц. Функция должна иметь следующий прототип:
+<code>unsigned VA_to_PA(unsigned Virt_A, unsigned *Page_Tab)</code>, где Virt_A – виртуальный адрес,
+Page_Тab – таблица страниц. Размер страницы – 1024 байта. Считаем, что все виртуальные страницы данного
+процесса размещены в ОЗУ. Каждый элемент таблицы занимает 32 бита.</p>
+<p>В решении должно быть представлено описание структуры таблицы страниц и интерпретация ее содержимого.</p>
+<hr />
+<p>В компьютере используется 8-сегментная модель организации памяти. Описать функцию с заголовком
+<code>unsigned VirtIntoPhis(segment* SegTable, unsigned VirtAddr)</code>, преобразующую виртуальный сегментный адрес
+(заданный параметром VirtAddr) некоторого процесса в физический (возвращается как результат функции).
+Все сегменты процесса размещены в физической памяти. Обнаружение ошибки преобразования виртуального адреса в
+физический должно приводить к завершению программы с кодом 25. Таблица сегментов реализуется в виде массива структур
+типа segment и передается в программу по указателю SegTable.</p>
+<p>Описать и прокомментировать все необходимые структуры данных при условии, что физические и виртуальные адреса имеют размер 32 бита (равный размеру типа int).</p>
+<h2 id="2021">2021</h2>
+<h3 id="задание-1_4">Задание 1</h3>
+<p>В компьютере используется 8-сегментная модель организации памяти. Описать функцию с заголовком <code>unsigned VirtIntoPhis(segment* SegTable, unsigned VirtAddr)</code>, преобразующую виртуальный сегментный адрес (заданный параметром VirtAddr) некоторого процесса в физический (возвращается как результат функции). Все сегменты процесса размещены в физической памяти. Обнаружение ошибки преобразования виртуального адреса в физический должно приводить к завершению программы с кодом 25. Таблица сегментов реализуется в виде массива структур типа segment и передается в программу по указателю SegTable. Описать и прокомментировать все необходимые структуры данных при условии, что физические и виртуальные адреса имеют размер 32 бита.</p>
+<h3 id="задание-2_4">Задание 2</h3>
+<p>Программное моделирование работы Raid 0, построенного из четырех дисков (вместо реальных дисков используются файлы с именами “Disk0”, “Disk1”, “Disk2”, “Disk3”). Размер блока – BlockSize (определенная в программе константа, измеряется в байтах), нумерация блоков начинается с нуля. Требуется описать: 1) функцию c заголовком <code>void Init_Raid0(void)</code> – открытие файлов “Disk0”, “Disk1”, “Disk2”, “Disk3” – считаем, что они существуют, доступны и нужного размера); 2) функцию с заголовком <code>void Read_Raid0(int num, char * buf)</code> – чтение блока с номером num в буфер по указателю buf.</p>
+<h3 id="задание-3_4">Задание 3</h3>
+<p>Что будет выведено на экран в результате работы программы? Если возможны несколько вариантов ответа, привести их все и пояснить. Обращение к функции вывода на экран прорабатывает атомарно и без буферизации. Все системные вызовы прорабатывают успешно. Подключение заголовочных файлов опущено.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">fd</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="sc">'a'</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fork</span><span class="p">()</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">kill</span><span class="w"> </span><span class="p">(</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">SIGKILL</span><span class="p">);</span>
+<span class="w">        </span><span class="n">wait</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">putchar</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
+<span class="w">        </span><span class="n">c</span><span class="o">=</span><span class="sc">'b'</span><span class="p">;</span>
+<span class="w">        </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="o">&amp;</span><span class="n">c</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">c</span><span class="o">=</span><span class="sc">'c'</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">putchar</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><em>В исходнике условие <code>if</code> записано с несогласованными скобками; сохранено без исправления.</em></p>
+<h3 id="задание-4_4">Задание 4</h3>
+<p>Сколько раз система обратится к содержимому индексных дескрипторов при вызове: <code>open("/dir1/dir2/dir3/file", O_RDONLY)</code> ? Обосновать ответ. Считаем, что ни один из элементов пути к файлу не является символической ссылкой.</p>
+<h2 id="2019">2019</h2>
+<h3 id="задание-1_5">Задание 1</h3>
+<p>В ОЗУ 16-разрядного компьютера используется контроль целостности данных по четности. Описать возможную структуру ячейки памяти и ее побитовое содержимое для случая хранения в машинном слове восьмеричного числа <span class="arithmatex">\(17735_8\)</span>.</p>
+<h3 id="задание-2_5">Задание 2</h3>
+<p>Пусть дано восьмеричное число <span class="arithmatex">\(173357_8\)</span>, являющееся адресом оперативной памяти, расслоенной по 16 банкам. Банку с каким номером принадлежит заданный адрес?</p>
+<h3 id="задание-3_5">Задание 3</h3>
+<p>Дан 32-разрядный IP-адрес, имеющий в восьмеричном представлении вид <span class="arithmatex">\(23171171543_8\)</span>. Определить к какому классу относится данный IP адрес и номер сети (в восьмеричном представлении), к которой относится IP адрес.</p>
+<h3 id="задание-4_5">Задание 4</h3>
+<p>Пусть некоторый процесс с pid=A породил два сыновних процесса с pid=B и pid=C, реализованный программой на Си:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="cm">/* pid=A */</span>
+<span class="p">{</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fork</span><span class="p">()</span><span class="o">==</span><span class="mi">0</span><span class="p">){</span><span class="w"> </span><span class="cm">/* pid=B */</span>
+<span class="w">          </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">"%d %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">getppid</span><span class="p">(),</span><span class="n">getpid</span><span class="p">());</span>
+<span class="w">          </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fork</span><span class="p">()</span><span class="o">==</span><span class="mi">0</span><span class="p">){</span><span class="w"> </span><span class="cm">/* pid=C */</span>
+<span class="w">          </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">getpid</span><span class="p">());</span>
+<span class="w">          </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Считаем, что printf работает атомарно и обращения ко всем системным вызовам срабатывают успешно. Перечислить все возможные комбинации значений, которые попадут на стандартное устройство вывода в результате выполнения данной программы.</p>
+<h3 id="задание-5_4">Задание 5</h3>
+<p>Пусть дана файловая система Unix System V и в ней утеряна информация суперблока. Предложить последовательность действий, позволяющую восстановить содержимое файлов данной файловой системы. Считаем, что до потери суперблока содержимое файловой системы было корректным. Размер суперблока, размер и структура индексного дескриптора известны.</p>
+<h3 id="задание-6_3">Задание 6</h3>
+<p>Описать программу на языке Си, которая реализует процесс A, принимающий из командной строки полное имя существующего непустого бинарного файла (условное имя NameF), содержащего значения типа int. Процесс A связывается со своим сыновним процессом посредством неименованного канала и последовательно передает ему все целочисленные значения, хранящиеся в файле NameF (в сыновнем процессе данный фалй не должен быть открыт). Процесс-сын находит номер максимального полученного значения (нумерация с 0), и выводит его на стандартное устройство вывода. Процесс-отец завершается после завершения процесса-сына. Считаем, что все обращения ко всем системным вызовам срабатывают успешно.</p>
+<h2 id="2018">2018</h2>
+<h3 id="задание-1_6">Задание 1</h3>
+<p>В оперативном запоминающем устройстве 16-ти разрядного компьютера используется контроль целостности данных по четности. Описать возможную структуру ячейки памяти и ее побитовое содержимое для случая хранения в машинном слове восьмеричного числа <span class="arithmatex">\(17535_8\)</span> .</p>
+<h3 id="задание-2_6">Задание 2</h3>
+<p>Пусть дано восьмеричное число <span class="arithmatex">\(173575_8\)</span> , являющееся адресом оперативной памяти, расслоенной по 16 банкам. Банку с каким номером принадлежит заданный адрес?</p>
+<h3 id="задание-3_6">Задание 3</h3>
+<p>Дан 32-х разрядный IP адрес, имеющий в восьмеричном представлении вид: <span class="arithmatex">\(33175771543_8\)</span>. Определить: к какому классу относится данный IP адрес; номер сети (в десятичном представлении), к которой относится IP адрес.</p>
+<h3 id="задание-4_6">Задание 4</h3>
+<p>Пусть процесс с PID A породил сыновий процесс с PID B, реализованный программой на Си:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span><span class="w"> </span><span class="p">)</span>
+<span class="w">       </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="n">fork</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="s">"PID = %d; PPID = %d </span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">getpid</span><span class="p">(),</span><span class="w"> </span><span class="n">getppid</span><span class="p">()</span><span class="w"> </span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;}</span>
+</code></pre></div>
+<p>Внутри процесса B порождается процесс с PID С. Считаем, что обращения ко всем системным вызовам успешно отрабатывают. Перечислить все возможные комбинации значений, которые попадут на стандартное устройство вывода в результате исполнения процессов B и C.</p>
+<h3 id="задание-5_5">Задание 5</h3>
+<p>Описать реализацию на языке Си функции GetBit, которая принимает два параметра (первый – указатель на область байтовой памяти; второй – номер бита, относительно начала области). Считаем, что биты нумеруются в каждом байте с 0 и справа налево. Функция возвращает значение бита, номер которого передается вторым параметром.</p>
+<h3 id="задание-6_4">Задание 6</h3>
+<p>Описать программу на Си, которая породит два сыновних процесса, которые посредством аппарата неименованных каналов обменяются значениями своих PID (первый сыновний процесс передает свой PID второму, а второй – номер своего PID первому). Передача PID осуществляется в произвольном порядке.</p>
+<h2 id="2017">2017</h2>
+<h3 id="задание-1_7">Задание 1</h3>
+<p>Описать на Си функцию To_PA, обеспечивающую перевод страничного 32-х разрядного виртуального адреса в 32-х разрядный физический. Функция должна иметь следующий прототип:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">unsigned</span><span class="w"> </span><span class="nf">To_PA</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="o">*</span><span class="n">Page_Tab</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">Virt_A</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PID</span><span class="p">);</span>
+</code></pre></div>
+<p>где Page_Тab – таблица страниц; Virt_A – виртуальный адрес; PID – идентификатор «контролирующего» процесса. Считаем, что размер страницы равен 512 машинных слов, минимальной адресуемой единицей памяти является машинное слово, размер переменной типа unsigned – 32 бита (машинное слово). Функция возвращает сформированный физический адрес, если соответствующая виртуальная страница находится в памяти. Если виртуальной страницы нет в памяти, то функция отправляет «контролирующему» процессу сигнал SIGPL (предопределенная вне функции константа), а затем завершает свой процесс с пользовательским кодом завершения No_Page (предопределенная вне функции константа). В решении должно быть представлено описание структуры таблицы страниц и интерпретация ее содержимого. (ВЕС:3)</p>
+<h3 id="задание-2_7">Задание 2</h3>
+<p>В файловой системе используются битовые массивы для хранения информации о свободных и занятых блоках. Написать на Си функцию, принимающую в качестве параметров указатель на начало этого битового массива (последовательность байтов), номер блока файловой системы, максимально возможный номер блока и возвращающую статус занятости этого блока: 0 – свободен, 1 занят, -1 номер вне диапазона. (ВЕС:1)</p>
+<h3 id="задание-3_7">Задание 3</h3>
+<p>Написать программу на Си, которая свяжет неименованным каналом два процесса, являющиеся внуками исходного процесса. Один из внуков передает другому PID своего родителя и свой PID и завершается, а другой выводит на стандартный вывод полученную информацию и также завершается. (ВЕС:1)</p>
+<h3 id="задание-4_7">Задание 4</h3>
+<p>Сколько раз система обратится к содержимому индексных дескрипторов при вызове: <code>open("/dir/dir/file", O_RDONLY)</code> ? Прокомментировать, почему? Считаем, что ни один из элементов пути к файлу не является символической ссылкой. (ВЕС:1)</p>
+<h2 id="2016">2016</h2>
+<h3 id="задание-1-вариант-1">Задание 1 (вариант 1)</h3>
+<p>В ФС используются битовые массивы для хранения информации о свободных и занятых блоках. Область блоков содержит N блоков. Написать функцию, принимающую в качестве параметров указатель на область памяти, в которой находится битовый массив и размер в блоках области блоков файловой системы, которая находит и выводит на стандартное устройство вывода количество непрерывных областей свободных блоков файловой системы, каждая из которых имеет размер, больший размера предшествующей области памяти занятых блоков. Считать, что начальные блоки области заняты.</p>
+<h3 id="задание-2-вариант-1">Задание 2 (вариант 1)</h3>
+<p>Пусть дан 32-разрядный компьютер, использующий страничную модель организации памяти. Размер страницы — 4096 байт. Написать программу, моделирующую алгоритм преобразования виртуального адреса в физический с использованием инвертированной таблицы страниц. Описать в программе все необходимые структуры данных, при учете того, что в машине используются виртуальные и физические адреса, равные по размеру int. Считаем, что объем физической памяти по объему равен объему виртуального адресного пространства и что размер беззнакового целого 32 бита. Также считаем, что все возможные виртуальные страницы процесса размещены в физической памяти.</p>
+<h3 id="задание-3-вариант-1">Задание 3 (вариант 1)</h3>
+<p>Написать функцию, которая принимает в качестве параметра указатель на массив адресации блоков файла (из индексного дескриптора), которая определяет и выводит на стандартное устройство размер файла в блоках. Размер элемента массива — int.</p>
+<h3 id="задание-1-сборник">Задание 1 (сборник)</h3>
+<p>В файловой системе используются битовые массивы для хранения информации о свободных и занятых блоках. Область блоков содержит N блоков. Написать функцию, принимающую в качестве параметров указатель на область памяти, в которой находится битовый массив и размер (в блоках) области блоков файловой системы, которая находит и выводит на стандартное устройство вывода размер самой большой непрерывной области свободных блоков файловой системы.</p>
+<p>Считаем, что от начала области располагается массив битов. i-й бит содержит информацию о статусе i-го блока (занят/свободен – как конкретно кодируется, на выбор студента, проблему машинного представления не рассматриваем (т.е. не требуем какого-либо учета при программировании в каком порядке располагаются байты в переменных различных типов).</p>
+<h3 id="задание-2-сборник">Задание 2 (сборник)</h3>
+<p>В файловой системе используются битовые массивы для хранения информации о свободных и занятых блоках. Область блоков содержит N блоков. Написать функцию, принимающую в качестве параметров указатель на область памяти, в которой находится битовый массив и размер (в блоках) области блоков файловой системы, которая находит и выводит на стандартное устройство вывода количество непрерывных областей свободных блоков файловой системы, каждая из которых имеет размер, превышающий размер предшествующей области занятых блоков. Считаем, что область блоков занимает N блоков, и что начальные блоки области заняты.</p>
+<p>Считаем, что от начала области располагается массив битов. i-й бит содержит информацию о статусе i-го блока (занят/свободен – как конкретно кодируется, на выбор студента, проблему машинного представления не рассматриваем (т.е. не требуем какого-либо учета при программировании в каком порядке располагаются байты в переменных различных типов).</p>
+<h3 id="задание-3-сборник">Задание 3 (сборник)</h3>
+<p>В компьютере используется 4-х сегментная модель организации памяти. Написать программу (функцию), реализующую преобразование виртуального сегментного адреса в физический (считаем, что используются все 4 сегмента). Ситуацию прерывания реализовать отправкой процессом сигнала SigUsr самому себе. Описать в программе все необходимые структуры данных, при учете того, что в машине используются виртуальные и физические адреса, равные по размеру unsigned int.</p>
+<h3 id="задание-4-сборник">Задание 4 (сборник)</h3>
+<p>Пусть дан 32-х разрядный компьютер, использующий страничную модель организации памяти. Размер страницы – 4096 байтов. Написать программу (функцию), моделирующую алгоритм преобразования виртуального адреса в физический с использованием инвертированной таблицы страниц. Описать в программе все необходимые структуры данных, при учете того, что в машине используются виртуальные и физические адреса, равные по размеру int. Считаем, что объем физической памяти, по объему, равен объему виртуального адресного пространства и что размер беззнакового целого 32 бита. Также считаем, что всевозможные виртуальные страницы процесса размещены в физической памяти</p>
+<h3 id="задание-5-сборник">Задание 5 (сборник)</h3>
+<p>Написать функцию, которая принимает в качестве параметра указатель на массив адресации блоков файла (из индексного дескриптора) которая выводит на стандартное устройство вывода найденный номер блока файла, имеющий минимальное значение. Размер элемента массива – int.</p>
+<h3 id="задание-6-сборник">Задание 6 (сборник)</h3>
+<p>Написать функцию, которая принимает в качестве параметра указатель на массив адресации блоков файла (из индексного дескриптора) которая определяет и выводит на стандартное устройство размер файла в блоках. Размер элемента массива – int.</p>
+<h3 id="задание-7-сборник">Задание 7 (сборник)</h3>
+<p>Что будет выведено на экран в результате работы фрагмента программы? Если возможны несколько вариантов – привести все. Предполагается, что обращение к функции вывода на экран прорабатывает атомарно и без буферизации. Все системные вызовы прорабатывают успешно. Подключение заголовочных файлов опущено. msgId – идентификатор существующей пустой очереди сообщений.</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="kt">long</span><span class="w"> </span><span class="n">type</span><span class="p">;</span>
+<span class="w">   </span><span class="kt">char</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="p">}</span><span class="w"> </span><span class="n">msg</span><span class="p">;</span>
+<span class="err">……</span><span class="p">..</span>
+<span class="n">msg</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'a'</span><span class="p">;</span><span class="w"> </span><span class="n">msgsnd</span><span class="p">(</span><span class="n">msgId</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">msg</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'b'</span><span class="p">;</span><span class="w"> </span><span class="n">msgsnd</span><span class="p">(</span><span class="n">msgId</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">msg</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'c'</span><span class="p">;</span><span class="w"> </span><span class="n">msgsnd</span><span class="p">(</span><span class="n">msgId</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">msg</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">msg</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'d'</span><span class="p">;</span><span class="w"> </span><span class="n">msgsnd</span><span class="p">(</span><span class="n">msgId</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">msgrcv</span><span class="p">(</span><span class="n">msgId</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="n">putchar</span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="n">msgrcv</span><span class="p">(</span><span class="n">msgId</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="n">putchar</span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="n">msgrcv</span><span class="p">(</span><span class="n">msgId</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="n">putchar</span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="err">……</span>
+</code></pre></div>
+<h3 id="задание-8-сборник">Задание 8 (сборник)</h3>
+<p>Что будет выведено на экран? Если возможны несколько вариантов – привести все. Предполагается, что обращение к функции вывода на экран прорабатывает атомарно и без буферизации. Все системные вызовы прорабатывают успешно. Подключение заголовочных файлов опущено.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">      </span><span class="kt">pid_t</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span>
+<span class="w">      </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">      </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">      </span><span class="n">pipe</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="p">(</span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fork</span><span class="p">())</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">read</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
+<span class="w">                                </span><span class="n">kill</span><span class="p">(</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">SIGKILL</span><span class="p">);</span>
+<span class="w">                                </span><span class="n">wait</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="2014">2014</h2>
+<h3 id="задание-1_8">Задание 1</h3>
+<p>В модельной схеме обработки прерываний обсуждалось включение режима блокировки прерывания. На какой стадии обработки прерывания включается данный режим? Почему необходимо включение данного режима (обосновать)?</p>
+<h3 id="задание-2_8">Задание 2</h3>
+<p>Предположим в ОС UNIX System V заблокировано кэширование обменов с блок-ориентированными устройствами. Какое предельное количество непроизводительных обменов (дополнительных обменов) может произойти при чтении блока N файла (считаем, что файл уже открыт). Кратко обосновать.</p>
+<h3 id="задание-3_8">Задание 3</h3>
+<p>Описать алгоритм формирования списка занятых блоков файловой системы fs5.</p>
+<h3 id="задание-4_8">Задание 4</h3>
+<p>В системе используется трехуровневая таблица страниц процесса. Перечислить все возможные «непроизводительные» действия при обращении к данной таблице во время выполнения процесса.</p>
+<h3 id="задание-5_6">Задание 5</h3>
+<p>Прокомментировать, что означает требование атомарности операций семафора Дейкстры?</p>
+<h3 id="задание-6_5">Задание 6</h3>
+<p>Что определяет использование конкретного коммуникационного домена в сокетах (привести примеры)?</p>
+<h3 id="задание-7_2">Задание 7</h3>
+<p>Написать программу на Си, обеспечивающую сортировку по возрастанию значений файла (имя передается через командную строку), содержащего значения типа int.</p>
+<h3 id="задание-8_1">Задание 8</h3>
+<p>Написать программу на Си, которая обеспечит реализацию: <code>cmd1 | cmd2 | cmd3</code>, где cmdi – имена доступных исполняемых файлов, передающихся в программу через командную строку</p>
+<h3 id="задание-9_1">Задание 9</h3>
+<p>Описать модельную схему установки контрольной точки по адресу Adr в программе средствами ptrace (от чьего имени выполняются действия, в каких состояниях находятся участвующие процессы, какая последовательность действий, сопутствующие данные)</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":[],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Скопировано в буфер","clipboard.copy":"Копировать в буфер","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Ещё 1 на этой странице","search.result.more.other":"Ещё # на этой странице","search.result.none":"Совпадений не найдено","search.result.one":"Найдено 1 совпадение","search.result.other":"Найдено совпадений: #","search.result.placeholder":"Начните печатать для поиска","search.result.term.missing":"Отсутствует","select.version":"Выберите версию"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/mathjax-config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
