@@ -222,6 +222,7 @@ for filepath in sorted(md_files):
         generate_contents(filepath),
         generate_pages_content(filepath, Path('./Articles'), '[:articles_pages:]'),
         generate_pages_content(filepath, Path('./Tasks'), '[:tasks_pages:]'),
+        generate_pages_content(filepath, Path('./Tasks/SpeedSelfWork'), '[:selfwork_pages:]'),
         convert_links_in_file(filepath),
         convert_emojies_in_file(filepath),
         convert_refs_in_file(filepath)
