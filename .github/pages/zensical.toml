@@ -1,0 +1,21 @@
+[project]
+site_name = "Anthology of Operating Systems"
+site_description = "Practical materials for learning Operating Systems"
+site_url = "https://usamg1t.github.io/jaffar_torrent/"
+docs_dir = "docs"
+site_dir = "site"
+use_directory_urls = false
+extra_javascript = [
+    "javascripts/mathjax-config.js",
+    "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js",
+]
+
+[project.theme]
+language = "ru"
+
+[project.markdown_extensions]
+pymdownx.arithmatex.generic = true
+pymdownx.emoji.emoji_generator = "pymdownx.emoji.to_alt"
+pymdownx.emoji.emoji_index = "pymdownx.emoji.gemoji"
+toc.slugify.object = "pymdownx.slugs.slugify"
+toc.slugify.kwds.case = "lower"

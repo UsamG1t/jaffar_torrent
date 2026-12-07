@@ -1,60 +1,82 @@
-name: Build Pages Branch
+name: Build Pages with Zensical
 
 on:
   push:
-    branches:
-      - master
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zensical-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
-  build-pages:
+  build:
     runs-on: ubuntu-latest
-    
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Install Zensical
+        run: python -m pip install 'zensical==0.1.5'
+
+      - name: Build site
+        run: |
+          python .github/scripts/pre-build-pages.py "$RUNNER_TEMP/zensical"
+          zensical build --strict --config-file "$RUNNER_TEMP/zensical/zensical.toml"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: zensical-site
+          path: ${{ runner.temp }}/zensical/site/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           token: ${{ secrets.PAT_TOKEN }}
 
-      - name: Configure Git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+      - uses: actions/download-artifact@v8
+        with:
+          name: zensical-site
+          path: ${{ runner.temp }}/publication
 
-      - name: Get commit hash
-        id: commit
-        run: echo "hash=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
-
-      - name: Reset pages branch to master
+      - name: Publish generated files to pages
         run: |
-          git fetch origin
-          git checkout -B pages master
-
-      - name: Convert markdown links
-        run: |
-          python3 .github/scripts/convert_links.py
-
-      - name: Check for changes
-        id: changes
-        run: |
-          if git diff --quiet; then
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-          else
-            echo "has_changes=true" >> $GITHUB_OUTPUT
+          if [[ "$(git rev-parse origin/master)" != "$GITHUB_SHA" ]]; then
+            echo "A newer master commit is available. Skipping this deployment."
+            exit 0
           fi
 
-      - name: Commit changes
-        if: steps.changes.outputs.has_changes == 'true'
-        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/pages; then
+            git switch --detach origin/pages
+          else
+            git switch --orphan pages
+          fi
+
+          rsync -a --delete --exclude='/.git' --exclude='/CNAME' "$RUNNER_TEMP/publication/" ./
+          touch .nojekyll
           git add -A
-          git commit -m "pages based on commit ${{ steps.commit.outputs.hash }}"
+          if git diff --cached --quiet; then
+            echo "The generated site is already up to date."
+            exit 0
+          fi
 
-      - name: Push pages branch
-        if: steps.changes.outputs.has_changes == 'true'
-        run: |
-          git push -f origin pages
-
-      - name: Message if no changes
-        if: steps.changes.outputs.has_changes == 'false'
-        run: |
-          echo "No .md links found to replace"
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git commit -m "Build Pages from ${GITHUB_SHA:0:7}"
+          git push origin HEAD:refs/heads/pages
