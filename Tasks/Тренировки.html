@@ -1338,6 +1338,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#8-управление-процессами-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Управление процессами Shell
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-реальный-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Реальный Shell
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#10-трансляция-виртуального-адреса" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1759,6 +1781,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#8-управление-процессами-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Управление процессами Shell
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-реальный-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Реальный Shell
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#10-трансляция-виртуального-адреса" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1859,6 +1903,39 @@ cc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span
 </code></pre></div>
 <p><strong>Ожидаемый вывод</strong></p>
 <div class="highlight"><pre><span></span><code>14
+</code></pre></div>
+<h2 id="8-управление-процессами-shell">8. Управление процессами Shell</h2>
+<p>Реализовать с помощью команд взаимодействия процессов Shell-команду:</p>
+<p><code>{cmd1 || cmd2 &amp;&amp; cmd3} 2&gt;&gt; file</code></p>
+<p>Параметры <code>cmd1</code>, <code>cmd2</code>, <code>cmd3</code>, <code>file</code> в таком же порядке поступают в аргументах командной строки. Оператор <code>{}</code> НЕ создает дополнительный процесс, но применяет условия перенаправления для всего вложенного сценария.</p>
+<p><strong>Пример.</strong> Если <code>cmd1</code> завершается с кодом 0, а <code>cmd3</code> — с кодом 5, запускаются <code>cmd1</code> и <code>cmd3</code>, а итоговый код равен 5. Если эти команды пишут в stderr строки <code>cmd1 stderr</code> и <code>cmd3 stderr</code>, они дописываются в конец файла в этом порядке.</p>
+<p><strong>Тест.</strong> Скрипт проверяет порядок запуска, код завершения, stdout, дописывание stderr и отсутствие отдельного процесса для группы. <a href="attached_materials/training/train-shell.sh">Скачать train-shell.sh</a></p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>train-shell.sh<span class="w"> </span><span class="m">8</span><span class="w"> </span>./solution
+</code></pre></div>
+<h2 id="9-реальный-shell">9. Реальный Shell</h2>
+<p>Реальный интерпретатор Shell нередко оптимизирует команды. Вот пример такой оптимизации:</p>
+<div class="highlight"><pre><span></span><code>❯<span class="w"> </span>cat<span class="w"> </span><span class="m">2</span>.sh
+<span class="o">(</span><span class="w"> </span>cat<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>hello<span class="p">;</span><span class="w"> </span>/usr/bin/echo<span class="w"> </span>Success<span class="p">;</span><span class="w"> </span><span class="o">)</span><span class="w"> </span>&lt;<span class="w"> </span>file.txt<span class="w"> </span>&gt;<span class="w"> </span>res.log
+❯<span class="w"> </span>./dpidi<span class="w"> </span><span class="m">2</span>.sh
+Дерево<span class="w"> </span>зависимых<span class="w"> </span>PID:
+<span class="m">156462</span><span class="w"> </span><span class="o">(</span><span class="m">2</span>.sh<span class="w"> </span><span class="o">(</span>shell<span class="o">))</span>
+└──<span class="w"> </span><span class="m">156463</span><span class="w"> </span><span class="o">(</span><span class="nb">echo</span><span class="o">)</span>
+<span class="w">    </span>├──<span class="w"> </span><span class="m">156464</span><span class="w"> </span><span class="o">(</span>cat<span class="o">)</span>
+<span class="w">    </span>└──<span class="w"> </span><span class="m">156465</span><span class="w"> </span><span class="o">(</span>grep<span class="o">)</span>
+</code></pre></div>
+<p>Реализовать аналогичную команду <code>( cmd1 | cmd2 arg1; cmd3 arg2; ) &lt; file1 &gt; file2</code>, которая будет аналогично оптимизировать свое выполнение. Параметры <code>cmd1</code>, <code>cmd2</code>, <code>cmd3</code>, <code>file1</code>, <code>file2</code>, <code>arg1</code>, <code>arg2</code> в таком же порядке поступают в аргументах командной строки.</p>
+<p><strong>Пример.</strong> Пусть команды — <code>cat</code>, <code>grep</code> и <code>echo</code>, а аргументы — <code>hello world</code> и <code>Success with spaces</code>. При таком содержимом <code>file1</code></p>
+<div class="highlight"><pre><span></span><code>hello world
+skip this line
+again: hello world
+</code></pre></div>
+<p>в <code>file2</code> получится</p>
+<div class="highlight"><pre><span></span><code>hello world
+again: hello world
+Success with spaces
+</code></pre></div>
+<p><strong>Тест.</strong> Скрипт проверяет вывод при совпадениях и без них, передачу аргументов с пробелами и дерево процессов по PID и PPID. <a href="attached_materials/training/train-shell.sh">Скачать train-shell.sh</a></p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>train-shell.sh<span class="w"> </span><span class="m">9</span><span class="w"> </span>./solution
 </code></pre></div>
 <h2 id="10-трансляция-виртуального-адреса">10. Трансляция виртуального адреса</h2>
 <p>Реализуйте функцию <code>long long VA_to_PA(unsigned VA, unsigned **OuterTable)</code>. Виртуальный и физический адреса имеют ширину 32 бита. Размер страницы — 4096 байт. Каждая таблица второго уровня содержит 8192 записи типа <code>unsigned</code>. </p>
