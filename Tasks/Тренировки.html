@@ -1,0 +1,1957 @@
+
+
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical materials for learning Operating Systems">
+      
+      
+      
+        <link rel="canonical" href="https://usamg1t.github.io/jaffar_torrent/Tasks/%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B8.html">
+      
+      
+      
+      
+        <link rel="prev" href="./%D0%9F%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D0%B8%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87.html">
+      
+      
+        <link rel="next" href="./%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%D1%8B.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Тренировки - Anthology of Operating Systems</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Перейти к содержанию
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../index.html" title="Anthology of Operating Systems" class="md-header__button md-logo" aria-label="Anthology of Operating Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Навигация</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Anthology of Operating Systems
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Тренировки
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Поиск</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Поиск">
+  <button type="button" class="md-search__button">
+    Поиск
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Anthology of Operating Systems" class="md-nav__button md-logo" aria-label="Anthology of Operating Systems" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Anthology of Operating Systems
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  README
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Intro.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Intro
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Articles
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Articles
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  00 C bases
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  00 C bases
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/00_C_bases/%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D1%8B%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B2%D0%B8%D0%BD%D1%83%D1%82%D0%BE%D0%B9%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%20%D0%AF%D0%9F%20%D0%A1%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  include
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 Multiprocess Programming
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  01 Multiprocess Programming
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/01_Multiprocess_Programming/%D0%9F%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B%20%D0%B8%20%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BD%D0%BE%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Процессы и многопроцессное программирование
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 Multithreading Programming
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  02 Multithreading Programming
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/02_Multithreading_Programming/%D0%9B%D0%B5%D0%B3%D0%BA%D0%BE%D0%B2%D0%B5%D1%81%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B%20%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D0%BD%D0%B8%D1%82%D1%8F%D1%85.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Легковесные процессы и программирование на нитях
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 OSI TCP IP Sockets
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  03 OSI TCP IP Sockets
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/03_OSI_TCP-IP_Sockets/%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Организация сетевого взаимодействия
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/03_OSI_TCP-IP_Sockets/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82%D1%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Сокеты
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 RAID
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  04 RAID
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/04_RAID/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20RAID.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Системы хранения данных RAID
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 Virtual Memory
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  05 Virtual Memory
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/05_Virtual_Memory/%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B%20%D0%B2%D0%B8%D1%80%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Особенности структуры виртуальной памяти
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 FileSystems
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  06 FileSystems
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/06_FileSystems/From_00_Theory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  From 00 Theory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/06_FileSystems/%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%8B%D1%85%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Структура файловых систем
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 Shell Engine
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  07 Shell Engine
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Articles/07_Shell_Engine/%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BD%D0%BE%D0%B9%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8%20Shell.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Особенности процессной работы командной оболочки Shell
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tasks
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tasks
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./Mutation_tasks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Мутационные задачи по ОС
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./Test_20251109.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Test 20251109
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%B4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Задачи на код
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Задачи
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Классические задачи
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%9B%D0%B0%D0%B9%D1%84%D1%85%D0%B0%D0%BA%D0%B8%20%D0%BA%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%D0%BC.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Лайфхаки к задачам
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%9F%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%BA%D0%B8%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Подборки задач
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Тренировки
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B8.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Тренировки
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-восстановление-размера-файла" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Восстановление размера файла
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-чтение-из-raid0" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Чтение из RAID0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-запись-в-raid4-и-raid5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Запись в RAID4 и RAID5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-три-процесса-и-очередь-сообщений" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Три процесса и очередь сообщений
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-трансляция-виртуального-адреса" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Трансляция виртуального адреса
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-сегментно-страничная-трансляция-с-хеш-таблицей" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. Сегментно-страничная трансляция с хеш-таблицей
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%B0%D0%B1%D0%BE%D1%80%D1%8B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Тренировочные наборы
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SpeedSelfWork
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  SpeedSelfWork
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var1_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var2_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var3_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var4_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 4
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var5_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 5
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var6_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 6
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var7_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 7
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./SpeedSelfWork/Var8_SelfWork.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Вариант 8
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-восстановление-размера-файла" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Восстановление размера файла
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-чтение-из-raid0" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Чтение из RAID0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-запись-в-raid4-и-raid5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Запись в RAID4 и RAID5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-три-процесса-и-очередь-сообщений" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Три процесса и очередь сообщений
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-трансляция-виртуального-адреса" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Трансляция виртуального адреса
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-сегментно-страничная-трансляция-с-хеш-таблицей" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. Сегментно-страничная трансляция с хеш-таблицей
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="тренировки">Тренировки</h1>
+<h2 id="1-восстановление-размера-файла">1. Восстановление размера файла</h2>
+<p>Напишите функцию <code>void restore_filesize(struct dinode *di)</code>. На вход она получает дисковый индексный дескриптор обычного файла System V, в котором повреждено поле <code>di_size</code>. Вычислите размер файла в байтах и запишите его в это поле. Остальные поля дескриптора оставьте без изменений.</p>
+<p>В задаче используются поля той же ширины, что и в классическом 64-байтовом дескрипторе System V.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+
+<span class="cp">#define NADDR 13</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">dinode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">di_mode</span><span class="p">;</span><span class="w">        </span><span class="cm">/* Тип файла и права доступа */</span>
+<span class="w">    </span><span class="kt">int16_t</span><span class="w">  </span><span class="n">di_nlink</span><span class="p">;</span><span class="w">       </span><span class="cm">/* Счётчик жёстких ссылок */</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">di_uid</span><span class="p">;</span><span class="w">         </span><span class="cm">/* Идентификатор владельца */</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">di_gid</span><span class="p">;</span><span class="w">         </span><span class="cm">/* Идентификатор группы */</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w">  </span><span class="n">di_size</span><span class="p">;</span><span class="w">        </span><span class="cm">/* Размер файла в байтах */</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">     </span><span class="n">di_addr</span><span class="p">[</span><span class="mi">39</span><span class="p">];</span><span class="w">    </span><span class="cm">/* 13 номеров блоков по 3 байта */</span>
+<span class="w">    </span><span class="kt">char</span><span class="w">     </span><span class="n">di_gen</span><span class="p">;</span><span class="w">         </span><span class="cm">/* Счётчик поколений */</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w">  </span><span class="n">di_atime</span><span class="p">;</span><span class="w">       </span><span class="cm">/* Время последнего доступа */</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w">  </span><span class="n">di_mtime</span><span class="p">;</span><span class="w">       </span><span class="cm">/* Время изменения данных */</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w">  </span><span class="n">di_ctime</span><span class="p">;</span><span class="w">       </span><span class="cm">/* Время изменения дескриптора */</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Размер блока ФС — 512 байт. Первые 10 записей в <code>di_addr</code> содержат прямые адреса блоков данных. Последние три задают одинарную, двойную и тройную косвенную адресацию соответственно. Внутри блоков лежат четырёхбайтовые номера блоков. Все номера в <code>di_addr</code> и в косвенных блоках записаны в Little Endian. Нулевой номер обозначает отсутствие блока.</p>
+<p>Считайте, что дана функция <code>const char *get_block(uint32_t block_number)</code>. Она возвращает указатель на блок с указанным ненулевым номером. Полученный массив байтов доступен для чтения и остаётся действительным после следующих вызовов. Файл занимает только полные блоки данных, разреженных участков нет. Сами косвенные блоки в размер файла не входят. Правильный размер помещается в <code>di_size</code>.</p>
+<p><strong>Пример.</strong> Заполнены десять прямых адресов, а в блоке одинарной косвенности записаны ещё два ненулевых номера. Тогда <code>di_size</code> должен стать равен <code>6144</code>.</p>
+<p><strong>Тест.</strong> Тест создаёт дескрипторы и блоки в памяти, реализует <code>get_block</code> и проверяет пустой файл, прямую адресацию и все три уровня косвенной адресации. Подключите <code>train01.h</code> в своём решении. <a href="attached_materials/training/train01.h">Скачать train01.h</a> · <a href="attached_materials/training/train01.c">Скачать train01.c</a></p>
+<div class="highlight"><pre><span></span><code>cc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>train01.c<span class="w"> </span>solution.c<span class="w"> </span>-o<span class="w"> </span>test01
+./test01
+</code></pre></div>
+<h2 id="2-чтение-из-raid0">2. Чтение из RAID0</h2>
+<p>Реализуйте функцию <code>void RAID0_READ(char *buf, int RAID0[4], unsigned start_byte, unsigned count)</code>. В <code>RAID0</code> передаются открытые для чтения файловые дескрипторы четырёх дисков. <code>buf</code> указывает на буфер, выделенный в динамической памяти, ёмкостью не менее <code>count</code> байтов.</p>
+<p>Текущие позиции открытых дескрипторов могут быть произвольными. Гарантируется, что весь запрошенный диапазон существует. При <code>count == 0</code> буфер остаётся без изменений.</p>
+<p><strong>Пример.</strong> При <code>start_byte = 254</code> и <code>count = 4</code> на тестовых образах буфер должен содержать байты <code>f2 f9 35 3c</code> в шестнадцатеричном виде.</p>
+<p><strong>Тест.</strong> В архиве четыре файла для RAID0 лежат в каталоге <code>raid0</code>. Тест проверяет чтение внутри записи, переходы между дисками и строками, чтение всего массива и пустой запрос. <a href="attached_materials/training/train02.c">Скачать train02.c</a> · <a href="attached_materials/training/raid-test-images.zip">Скачать образы дисков</a></p>
+<div class="highlight"><pre><span></span><code>unzip<span class="w"> </span>-n<span class="w"> </span>raid-test-images.zip
+cc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>train02.c<span class="w"> </span>solution.c<span class="w"> </span>-o<span class="w"> </span>test02
+./test02<span class="w"> </span>raid0
+</code></pre></div>
+<h2 id="3-запись-в-raid4-и-raid5">3. Запись в RAID4 и RAID5</h2>
+<p>Реализуйте функцию</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">RAID4_WRITE</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">start_block</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
+<span class="w">                 </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">RAID_file1</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">RAID_file2</span><span class="p">,</span>
+<span class="w">                 </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">RAID_file3</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">RAID_file4</span><span class="p">);</span>
+</code></pre></div>
+<p>За один вызов запишите <code>count</code> байтов из <code>buf</code>, начиная с записи <code>start_block</code>, и пересчитайте чётность затронутых строк. Гарантируется, что файлы существуют, доступны для чтения и записи, содержат одинаковое число целых записей и начальная чётность правильная. <code>start_block</code> указывает на существующую запись данных. Весь диапазон записи помещается в массив. При <code>count == 0</code> содержимое дисков остаётся прежним.</p>
+<p><strong>Усложнение.</strong> Реализуйте <code>RAID5_WRITE</code> с такими же параметрами. </p>
+<p><strong>Тест.</strong> В архиве находятся каталоги <code>raid4</code> и <code>raid5</code> с исходными образами и ожидаемыми результатами. Тест записывает на временные копии буферы разной длины и проверяет все четыре файла после каждого вызова. <a href="attached_materials/training/train03.c">Скачать train03.c</a> · <a href="attached_materials/training/raid-test-images.zip">Скачать образы дисков</a></p>
+<div class="highlight"><pre><span></span><code>unzip<span class="w"> </span>-n<span class="w"> </span>raid-test-images.zip
+cc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>train03.c<span class="w"> </span>solution.c<span class="w"> </span>-o<span class="w"> </span>test03
+./test03<span class="w"> </span>raid4
+
+cc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>-DTEST_RAID5<span class="w"> </span>train03.c<span class="w"> </span>solution.c<span class="w"> </span>-o<span class="w"> </span>test03_raid5
+./test03_raid5<span class="w"> </span>raid5
+</code></pre></div>
+<h2 id="4-три-процесса-и-очередь-сообщений">4. Три процесса и очередь сообщений</h2>
+<p>На стандартном вводе даны три целых числа <code>x</code>, <code>y</code> и <code>z</code>, разделённые пробельными символами. Родитель создаёт трёх детей. Первый ребёнок считывает <code>x</code>, второй — <code>y</code>, третий — <code>z</code>. Чтение должно происходить строго в порядке создания детей. Каждый ребёнок считывает своё число непосредственно со стандартного ввода.</p>
+<p>Первый ребёнок вычисляет <code>x * x</code>, второй — <code>3 * y</code>, третий — <code>(int)exp(z)</code>. Дети передают результаты родителю. Родитель вычисляет <code>x * x - 3 * y + (int)exp(z)</code> и выводит одно целое число. Все промежуточные целочисленные значения и итог помещаются в <code>int</code>.</p>
+<p>Для очерёдности чтения и передачи результатов используйте только одну IPC очередь сообщений. Родитель дожидается завершения всех детей и удаляет очередь.</p>
+<p><strong>Пример ввода</strong></p>
+<div class="highlight"><pre><span></span><code>4 3 2
+</code></pre></div>
+<p><strong>Ожидаемый вывод</strong></p>
+<div class="highlight"><pre><span></span><code>14
+</code></pre></div>
+<h2 id="10-трансляция-виртуального-адреса">10. Трансляция виртуального адреса</h2>
+<p>Реализуйте функцию <code>long long VA_to_PA(unsigned VA, unsigned **OuterTable)</code>. Виртуальный и физический адреса имеют ширину 32 бита. Размер страницы — 4096 байт. Каждая таблица второго уровня содержит 8192 записи типа <code>unsigned</code>. </p>
+<p>В записи второго уровня старшие биты содержат номер физического кадра, а младшие — проверочные биты. Страница валидна, если вычисленный бит паритета по среди проверочным битам равен 1. Сам бит паритета отдельно не хранится. Верните физический адрес для валидной страницы. Если указатель на таблицу второго уровня равен <code>NULL</code> или паритет равен 0, верните <code>-1</code>.</p>
+<p><strong>Пример.</strong> Для <code>VA = 0x0A0112A3</code> используется запись <code>OuterTable[5][17]</code>. Если она равна <code>0x12345800</code>, функция возвращает <code>0x123452A3</code>. Если она равна <code>0x12345801</code>, функция возвращает <code>-1</code>.</p>
+<p><strong>Тест.</strong> Тест создаёт обе таблицы и проверяет выбор уровня, паритет, отсутствие таблицы и граничные адреса. <a href="attached_materials/training/train10.c">Скачать train10.c</a></p>
+<div class="highlight"><pre><span></span><code>cc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>train10.c<span class="w"> </span>solution.c<span class="w"> </span>-o<span class="w"> </span>test10
+./test10
+</code></pre></div>
+<h2 id="11-сегментно-страничная-трансляция-с-хеш-таблицей">11. Сегментно-страничная трансляция с хеш-таблицей</h2>
+<p>Реализуйте функцию <code>unsigned VA_to_PA(unsigned VA, SegStruct *SegTable)</code>. Виртуальные и физические адреса 32-битные. Размер страницы — 8192 байта. Таблица сегментов процесса содержит 12 записей, пронумерованных с нуля. </p>
+<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">page_table</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">VP</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">PageTable</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">segment_table</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">seg_size</span><span class="p">;</span><span class="w">    </span><span class="cm">/* Размер сегмента в байтах */</span>
+<span class="w">    </span><span class="n">PageTable</span><span class="w"> </span><span class="o">*</span><span class="n">PageTable</span><span class="p">;</span><span class="w"> </span><span class="cm">/* Инвертированная хеш-таблица страниц */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">SegStruct</span><span class="p">;</span>
+</code></pre></div>
+<p>Считайте, что дана функция <code>unsigned page_hash(unsigned long pid, unsigned vp)</code>. Она возвращает номер физического кадра, по которому в хеш-таблице выбранного сегмента должна находиться запись для пары <code>(pid, vp)</code>, если страница размещена. Индекс записи совпадает с номером кадра. Пустая запись имеет <code>pid == 0</code>.</p>
+<p>Если при определении сегмента выяснится невалидный сдвиг («невалидный сдвиг для сегмента» это случай, когда <code>&lt;размер_страницы&gt; * &lt;номер виртуальной страницы&gt; + offset</code> будут больше, чем размер сегмента), Отправить родительскому процессу <code>SIGUSR1</code> и завершиться с нулем. Если при определении страницы выяснится невалидное размещение (в хеш-таблице физическая страница хранит не нашу виртуальную), отправить родительскому процессу <code>SIGUSR2</code> и завершиться с нулем. При совпадении верните физический адрес с исходным смещением внутри страницы.</p>
+<p><strong>Пример.</strong> Адрес <code>0x3000E03F</code> означает сегмент 3, страницу 7 и смещение 63. Если размер сегмента — 65536 байт, а хеш возвращает кадр 20 с нужной записью, результат — <code>0x0002803F</code>.</p>
+<p><strong>Тест.</strong> Тест создаёт таблицы, реализует <code>page_hash</code> и запускает каждый случай в отдельном дочернем процессе. Он проверяет адреса, границу сегмента, оба сигнала и код завершения. Подключите <code>train11.h</code> в своём решении. <a href="attached_materials/training/train11.h">Скачать train11.h</a> · <a href="attached_materials/training/train11.c">Скачать train11.c</a></p>
+<div class="highlight"><pre><span></span><code>cc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>train11.c<span class="w"> </span>solution.c<span class="w"> </span>-o<span class="w"> </span>test11
+./test11
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":[],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Скопировано в буфер","clipboard.copy":"Копировать в буфер","clipboard.error":"Could not copy to clipboard","search.result.more.one":"Ещё 1 на этой странице","search.result.more.other":"Ещё # на этой странице","search.result.none":"Совпадений не найдено","search.result.one":"Найдено 1 совпадение","search.result.other":"Найдено совпадений: #","search.result.placeholder":"Начните печатать для поиска","search.result.term.missing":"Отсутствует","select.version":"Выберите версию"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../javascripts/mathjax-config.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
