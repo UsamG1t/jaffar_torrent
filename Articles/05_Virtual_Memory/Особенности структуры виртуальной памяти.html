@@ -20,7 +20,7 @@
         <link rel="prev" href="../04_RAID/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20RAID.html">
       
       
-        <link rel="next" href="../06_FileSystems/From_00_Theory.html">
+        <link rel="next" href="./tasks/01_single_contiguous/index.html">
       
       
         
@@ -773,6 +773,25 @@
       
       
       
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Особенности структуры виртуальной памяти
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
       
       <a href="%D0%9E%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B%20%D0%B2%D0%B8%D1%80%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8.html" class="md-nav__link md-nav__link--active">
         
@@ -789,6 +808,1594 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#основные-стратегии-распределения" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Основные стратегии распределения
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Основные стратегии распределения">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-одиночное-непрерывное-распределение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Одиночное непрерывное распределение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-распределение-неперемещаемыми-разделами" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Распределение неперемещаемыми разделами
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Распределение неперемещаемыми разделами">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#вариант-а-n-входных-очередей" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Вариант А. N входных очередей
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#вариант-b-1-входная-очередь" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Вариант B. 1 входная очередь
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-распределение-перемещаемыми-разделами" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Распределение перемещаемыми разделами
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-страничное-распределение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Страничное распределение
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Страничное распределение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tlb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TLB
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#иерархическая-организация" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Иерархическая организация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#хэш-таблицы" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Хэш-таблицы
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#инвертированная-таблица-страниц" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Инвертированная таблица страниц
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#преимущества-и-недостатки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества и недостатки
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#выгрузка-страниц" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Выгрузка страниц
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Выгрузка страниц">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nru" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NRU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fifo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FIFO
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#часы" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Часы
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lru" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LRU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nfu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NFU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-сегментное-распределение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Сегментное распределение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-сегментно-страничное-распределение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Сегментно-страничное распределение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#интересное-про-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Интересное про Linux
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Интересное про Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tmp---раздел-который-mountится-в-озу" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>/tmp</code> - раздел, который mount'ится в ОЗУ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        zram
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2" id="__nav_3_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tasks
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tasks
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_1" id="__nav_3_6_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 single contiguous
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  01 single contiguous
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/01_single_contiguous/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Одиночное непрерывное распределение
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_2" id="__nav_3_6_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 fixed partitions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  02 fixed partitions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/02_fixed_partitions/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Распределение неперемещаемыми разделами
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_3" id="__nav_3_6_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 movable partitions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  03 movable partitions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/03_movable_partitions/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Перемещаемые разделы и уплотнение
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_4" id="__nav_3_6_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 paging
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  04 paging
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/04_paging/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Одноуровневое страничное распределение
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_5" id="__nav_3_6_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 tlb
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  05 tlb
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/05_tlb/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TLB с замещением FIFO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_6" id="__nav_3_6_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 hierarchical paging
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  06 hierarchical paging
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/06_hierarchical_paging/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Двухуровневая страничная адресация
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_7" id="__nav_3_6_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 hashed page table
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  07 hashed page table
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/07_hashed_page_table/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Хэш-таблица страниц
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_8" id="__nav_3_6_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  08 inverted page table
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  08 inverted page table
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/08_inverted_page_table/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Инвертированная таблица страниц
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_9" id="__nav_3_6_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  09 nru
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  09 nru
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/09_nru/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Замещение страниц по алгоритму NRU
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_10" id="__nav_3_6_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10 fifo
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  10 fifo
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/10_fifo/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Замещение страниц по алгоритму FIFO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_11" id="__nav_3_6_2_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11 clock
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  11 clock
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/11_clock/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Алгоритм «Часы»
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_12" id="__nav_3_6_2_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  12 lru
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  12 lru
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/12_lru/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LRU с битовой матрицей
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_13" id="__nav_3_6_2_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  13 nfu
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_13">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  13 nfu
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/13_nfu/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NFU — выбор страницы по накопленной истории
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_14" id="__nav_3_6_2_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  14 segmentation
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_14">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  14 segmentation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/14_segmentation/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Сегментное распределение памяти
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6_2_15" id="__nav_3_6_2_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  15 segmented paging
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_6_2_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6_2_15">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  15 segmented paging
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tasks/15_segmented_paging/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Сегментно-страничная адресация
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1585,6 +3192,13 @@
                     
                     
                     
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
                     
                   
                   <div class="md-sidebar__inner">
@@ -1595,6 +3209,299 @@
   
   
   
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#основные-стратегии-распределения" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Основные стратегии распределения
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Основные стратегии распределения">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-одиночное-непрерывное-распределение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Одиночное непрерывное распределение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-распределение-неперемещаемыми-разделами" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Распределение неперемещаемыми разделами
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Распределение неперемещаемыми разделами">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#вариант-а-n-входных-очередей" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Вариант А. N входных очередей
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#вариант-b-1-входная-очередь" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Вариант B. 1 входная очередь
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-распределение-перемещаемыми-разделами" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Распределение перемещаемыми разделами
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-страничное-распределение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Страничное распределение
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Страничное распределение">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tlb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TLB
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#иерархическая-организация" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Иерархическая организация
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#хэш-таблицы" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Хэш-таблицы
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#инвертированная-таблица-страниц" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Инвертированная таблица страниц
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#преимущества-и-недостатки" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Преимущества и недостатки
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#выгрузка-страниц" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Выгрузка страниц
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Выгрузка страниц">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nru" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NRU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fifo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FIFO
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#часы" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Часы
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lru" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        LRU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nfu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NFU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-сегментное-распределение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Сегментное распределение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-сегментно-страничное-распределение" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Сегментно-страничное распределение
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#интересное-про-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Интересное про Linux
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Интересное про Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tmp---раздел-который-mountится-в-озу" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>/tmp</code> - раздел, который mount'ится в ОЗУ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        zram
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1611,9 +3518,193 @@
                   
 
 
-  <h1>Особенности структуры виртуальной памяти</h1>
-
-<p>Здесь будет текст главы</p>
+<h1 id="особенности-структуры-виртуальной-памяти">Особенности структуры виртуальной памяти</h1>
+<p>Итак, для запуска и работы программы её необходимо сперва поместить в оперативную память (ОЗУ). И здесь управление оперативной памятью должно решать следующие основные задачи:</p>
+<ol>
+<li>осуществление контроля использования ресурса (помнить, какие ячейки заняты/свободны)</li>
+<li>выбор стратегии распределения (какому процессу даётся в пользование ресурс, насколько много и как долго)</li>
+<li>непосредственно выделение ресурса</li>
+<li>выбор стратегии освобождения памяти. Здесь может подразумеваться как окончательное освобождение (например, при завершении процесса), так и временное освобождение (когда происходит выгрузка во внешнюю память для предоставления ресурса другому процессу)</li>
+</ol>
+<h2 id="основные-стратегии-распределения">Основные стратегии распределения</h2>
+<p>Мы рассмотрим 6 основных способов распределения оперативной памяти в порядке их "эволюции":</p>
+<ol>
+<li>одиночное непрерывное распределение</li>
+<li>распределение неперемещаемыми разделами</li>
+<li>распределение перемещаемыми разделами</li>
+<li>страничное распределение</li>
+<li>сегментное распределение</li>
+<li>сегментно-страничное распределение</li>
+</ol>
+<h3 id="1-одиночное-непрерывное-распределение">1. Одиночное непрерывное распределение</h3>
+<p>Самая примитивная модель. Делим всю память на две части - в одной будет функционировать непосредственно ОС, во второй - пользовательский процесс.</p>
+<p><img alt="" src="src/fig_131.png" /></p>
+<p>Из дополнительного - необходим регистр для хранения границы пространства ОС. Если адрес больше регистра - память относится к пользовательскому процессу. Меньше - к ОС.</p>
+<p>Очевидные недостатки:</p>
+<ul>
+<li>неэффективное использование памяти (к части ресурсов обращений может не быть вовсе)</li>
+<li>память не может быть распределена между несколькими процессами</li>
+<li>ограничение максимального размера программы</li>
+</ul>
+<h3 id="2-распределение-неперемещаемыми-разделами">2. Распределение неперемещаемыми разделами</h3>
+<p>Оставляем разделение на 2 части - ОС и пользовательскую.</p>
+<p>Однако теперь пользовательское пространство памяти делим ещё на N частей (разделов). В общем случае каждый раздел может иметь произвольный фиксированный размер.</p>
+<p>Аппаратно существует два способа поддержки такого разделения</p>
+<ol>
+<li>Использование для каждого раздела двух регистров границы (начало и конец). Выход адреса за границы - прерывание</li>
+<li>Для каждого раздела ОЗУ ставится в соответствие "ключ защиты". У процесса, который занял раздел, также есть этот ключ защиты. При обращении процесса к участку памяти проверяется совпадение данных ключей. (называется PSW — process[or] status word)</li>
+</ol>
+<p>Из дополнительного аппаратного - каждый процесс должен иметь "регистр базы" для корректной адресации, совпадающий с одним из регистров границы.</p>
+<p>Алгоритмов в данной модели распределения также 2</p>
+<h4 id="вариант-а-n-входных-очередей">Вариант А. N входных очередей</h4>
+<p>При варианте A создаётся N очередей для процессов, каждая из которых соответствует своему разделу.</p>
+<p><img alt="" src="src/fig_132_A.png" /></p>
+<p>Сортировка входных процессов по очередям в данном случае обычно сводится к помещению процесса в очередь, соответствующую разделу минимального размера, способному поместить в себя процесс. Из-за такого подхода на одни разделы может возникнуть очередь, когда в других память будет простаивать. Крайне неэффективное использование</p>
+<h4 id="вариант-b-1-входная-очередь">Вариант B. 1 входная очередь</h4>
+<p>Вторым вариантом является выделение лишь одной очереди под все процессы.</p>
+<p><img alt="" src="src/fig_132_B.png" /></p>
+<p>И снова два варианта под капотом!</p>
+<ol>
+<li>Просто выбираем под освободившийся раздел первый процесс из очереди. Просто, но так мы можем поместить "маленький" процесс в большой раздел - неэффективное использование памяти</li>
+<li>Проходим всю очередь для поиска процесса максимального размера, умещающегося в данный раздел.</li>
+</ol>
+<p>Второй подход дискриминирует "малые" процессы. Решение - добавление счётчика, который увеличивается за каждое "невзятие" процесса в раздел. При достижении определённого числа ОС будет обязана взять процесс в освободившийся раздел</p>
+<p>Из преимуществ данной модели распределения:</p>
+<ul>
+<li>относительная простота реализации</li>
+<li>несколько процессов свободно находятся в ОЗУ, и процессор может быстрее переключаться между выполняемыми процессами</li>
+</ul>
+<p>Недостатки:</p>
+<ul>
+<li>всё ещё фрагментация (внутри каждого раздела остаётся неиспользуемая память)</li>
+<li>ограничение размера процесса</li>
+<li>предварительное деление на N разделов</li>
+<li>размещение всего процесса в ОЗУ (часть данных всё ещё может не использоваться)</li>
+</ul>
+<h3 id="3-распределение-перемещаемыми-разделами">3. Распределение перемещаемыми разделами</h3>
+<p>При данном распределении процессы загружаются в память "последовательно". Основной "шаг эволюции" в данном методе - избавление от внутренней фрагментации (процессу выделяется лишь необходимая память, однако сами блоки надо в процессе "уплотнять").</p>
+<p><img alt="" src="src/fig_133.png" /></p>
+<p>Стратегии "компрессии" (перемещение разделов для объединения блоков свободной памяти) могут быть разными (нам надо как можно сильнее оптимизировать перемещение разделов, т.к. это сильные затраты на время), в их детали вдаваться не будем.</p>
+<p>Из аппаратного необходимого - также регистры границ или ключ защиты, регистр базы, а также механизм, позволяющий двигать весь процесс в памяти.</p>
+<p>Отдельно данная система хорошо себя показывает, когда каждый процесс является "большим вычислительным", т.е. достаточно долго сидит в памяти, чтобы время на компрессию не было таким значимым.</p>
+<p>Преимущества:</p>
+<ul>
+<li>все прошлые + уменьшение фрагментации</li>
+</ul>
+<p>Недостатки:</p>
+<ul>
+<li>компрессия может занимать значительное время на перемещение разделов</li>
+<li>все прошлые (не считая фрагментации)</li>
+</ul>
+<h3 id="4-страничное-распределение">4. Страничное распределение</h3>
+<p>Наконец мы подходим к более вкусным реализациям. В том числе к появлению <em>виртуального адресного пространства</em>. (дальше будет много всякого...)</p>
+<p><img alt="" src="src/fig_134.png" /></p>
+<p>В чём суть? Теперь мы делим наше пространство оперативной памяти на множество фрагментов одинакового размера — страниц (размером по <code>pow(2, n)</code> байт). Далее вводим:</p>
+<ul>
+<li>виртуальное адресное пространство - пространство, с адресами которого оперирует программа</li>
+<li>физическое адресное пространство - реальная память, что есть в компьютере</li>
+<li>соответствие между виртуальными и физическими страницами (таблица страниц). Таблица страниц (непосредственное соответствие между вирт и физ памятью) предполагается своя для каждого процесса.</li>
+</ul>
+<p>Механизм преобразования адреса из виртуального в физический при таком подходе элементарный - заменяем номер виртуальной страницы на физический, offset остаётся прежним.</p>
+<p>Однако возникает проблема хранения такой таблицы (обращаться к ней надо постоянно, а хранить её целиком в ближайших регистрах представляется маловероятным). Хранение такой таблицы в ОЗУ, очевидно, вызывает большую просадку в скорости работы машины. (Даже с учётом работы кэша L-уровней)</p>
+<p>Запись в таблице может представляться разными способами, ниже показан типовой пример:</p>
+<p><img alt="" src="src/fig_135.png" /></p>
+<p>Например, благодаря таким атрибутам мы можем запретить запись в какую-либо страницу, проверить её наличие вовсе или запретить кэширование.</p>
+<h4 id="tlb">TLB</h4>
+<p>Одним из примеров оптимизирования является <strong>TLB</strong> (Translation Lookaside Buffer), представляющий собой кэш для таблицы страниц.
+TLB размещается непосредственно аппаратно внутри процессора.</p>
+<p><img alt="" src="src/fig_136.png" /></p>
+<p>Таблица состоит из небольшого числа строк (8-128) и содержит концептуально три столбца - номер вирт страницы, номер физ страницы и атрибуты. Сам виртуальный адрес состоит из номера виртуальной страницы (VP) и смещения в ней (offset). Процессор выполняет быстрый поиск по данной таблице для нахождения нужной записи, аппаратно проверяет корректность атрибутов и, если всё корректно, заменяет номер виртуальной страницы на физический.</p>
+<p>В случае cache-miss выбрасывается самая старая запись (в одной из реализаций данного алгоритма), на её место ставится запись, соответствующая текущему проверяемому виртуальному адресу (которую мы нашли в таблице страниц, иначе срабатывает прерывание) -&gt; проверка атрибутов -&gt; замена на номер физической страницы. (Отдельно отметим, что атрибут запрета кэширования не относится к TLB, он относится к кэшированию процессором на L-уровнях)</p>
+<p>Главные возникающие недостатки - при смене контекста (переключении на другой процесс) система обязана поменять TLB-таблицу и указатель на таблицу страниц. Помимо этого всё ещё требуется где-то хранить большое множество больших таблиц страниц.</p>
+<p>(Про обязательную смену TLB тоже враньё: есть механизмы, позволяющие избегать этого, но будем считать именно так для простоты)</p>
+<h4 id="иерархическая-организация">Иерархическая организация</h4>
+<p>Одним из способов решения проблемы является введение <em>иерархической организации таблицы страниц</em>. В данном подходе номер страницы просто бьётся на несколько, вследствие чего появляются уровни. (В некоторых случаях это может быть до четырёхуровневой иерархии)</p>
+<p><img alt="" src="src/fig_137.png" /></p>
+<p>Данный подход замечателен тем, что вместо хранения одной большой таблицы нам необходимо иметь "под рукой" лишь таблицу первого уровня и несколько таблиц второго. (Обращения в память зачастую происходят в +/- одни и те же локальные области)</p>
+<p>Но начиная с определённого уровня иерархии механизм работы не окупается из-за накладных расходов.</p>
+<h4 id="хэш-таблицы">Хэш-таблицы</h4>
+<p>Следующей умной мыслью людей было использование хэш-таблиц. (Хэш, надеюсь, вы знаете; найдёте сами)</p>
+<p><img alt="" src="src/fig_138.png" /></p>
+<p>При данном подходе через хэш-функцию прогоняется номер виртуальной страницы, а далее ищется её соответствие среди пар (VP, FP) в списке коллизий.</p>
+<p>Более того, данный алгоритм может использоваться непосредственно с TLB при промахе кэша.</p>
+<h4 id="инвертированная-таблица-страниц">Инвертированная таблица страниц</h4>
+<p>Ещё одним решением является использование <em>инвертированной таблицы страниц</em>. Основная концепция - добавление использования PID в виртуальном адресе. (Основным признаком является именно единая таблица соответствия физического адреса и виртуального)</p>
+<p><img alt="" src="src/fig_139.png" /></p>
+<p>Главный недостаток - на <strong>аппаратном</strong> уровне необходима поддержка работы с PID процесса. (Однако такие процессоры есть)</p>
+<p>Главное преимущество такого подхода - таблица страниц для всей системы единственная.</p>
+<h4 id="преимущества-и-недостатки">Преимущества и недостатки</h4>
+<p>Главным преимуществом страничного распределения является отсутствие физического ограничения на размер памяти для процесса (не считая размера регистра). Т.е. теперь программа могла требовать и работать со значительно большей памятью, однако физически в ОЗУ могла оказываться лишь её часть (остальное могло быть выкачано на диск/не существовать физически вовсе)</p>
+<p>Из недостатков всё ещё фрагментация внутри страницы, проблема с хранением и переключением контекста страниц, накладные расходы на вычисление физ адреса, сложность архитектуры. (Spoiler - почти никакая из этих проблем далее не решается)</p>
+<p>!!! Вообще говоря, в большинстве систем сейчас используется именно страничная система распределения ОЗУ.</p>
+<h4 id="выгрузка-страниц">Выгрузка страниц</h4>
+<p>Соответственно, теперь у нас появляется возможность "выкидывать" неиспользуемые страницы (в постоянную память, например, именуемую swap) и загружать на их место новые. А значит, необходимы и алгоритмы для выбора страниц "на выброс". (Вообще говоря, для такого свободного выкидывания в память нужно несколько дополнительных механизмов вроде загрузки страниц, обработки обращений к отсутствующим страницам и т. п., но мы это здесь опустим)</p>
+<h5 id="nru">NRU</h5>
+<p>Первый алгоритм на рассмотрение - <strong>NRU</strong> (Not Recently Used). </p>
+<p>Алгоритм в своей основе использует два признака <strong>М</strong> (modification, при записи) и <strong>R</strong> (referenced, при любом обращении), которые выставляются для каждой из страниц. Также имеется возможность обнулять данные признаки при обращении в ОС.</p>
+<p>Принцип алгоритма следующий:
+1. Все признаки обнуляются
+2. С каким-то периодом времени обнуляются все R-признаки
+3. При необходимости выбрать страницу на освобождение выбирается страница из непустого класса с минимальным номером</p>
+<p>Классы страниц:
+- Класс 0: R=0, M=0 (страница не использовалась)
+- Класс 1: R=0, M=1 (в страницу писали, но после сброса не использовали)
+- Класс 2: R=1, M=0 (из страницы недавно читали)
+- Класс 3: R=1, M=1 (страница использовалась для записи, недавно было обращение)</p>
+<h5 id="fifo">FIFO</h5>
+<p>Алгоритм, который записывает очередь попадания страниц и в случае необходимости очищает ту, которая дольше всего была в памяти.</p>
+<p>Очевидно неэффективный. Есть модификации, которые отдельно вводят R-признак и при его наличии у "старой" страницы выкидывают страницу в конец очереди, очищая R.</p>
+<p>Много внимания уделять ему не будем.</p>
+<h5 id="часы">Часы</h5>
+<p>Модификация FIFO, при которой есть лишь бит R. Сбрасывается лишь при прохождении страницы "маркером". Сам список страниц образует циклический список. Если маркер попал на страницу с R=0, страница выкидывается.</p>
+<p><img alt="" src="src/fig_140.png" /></p>
+<h5 id="lru">LRU</h5>
+<p>Least Recently Used - алгоритм, который выкидывает страницу, к которой дольше всего не обращались. Концепция простая, реализация не очень (+ аппаратно требует небольших сложностей)</p>
+<p>Строится битовая таблица NxN, при каждом обращении к i-й странице все биты в строке i выставляются в 1, а все биты столбца с номером i обнуляются. При откачке выбираем страницу, строка матрицы которой имеет наименьшее двоичное значение.</p>
+<h5 id="nfu">NFU</h5>
+<p>Not Frequently Used</p>
+<p>У каждой страницы есть свой счётчик. Через определённые интервалы времени происходит увеличение счётчика на 1, если к странице обращались хоть раз за этот период.</p>
+<p>При откачке выбирается страница с минимальным значением счётчика</p>
+<p>Недостатки:
+- "хранит историю" - если страницу интенсивно использовали, а после не трогали, то она ещё долго провисит в памяти
+- может возникнуть переполнение</p>
+<h3 id="5-сегментное-распределение">5. Сегментное распределение</h3>
+<p>Теперь мы (слава богу) заканчиваем со страничным распределением (на деле это не так) и переходим к следующему - сегментному.</p>
+<p><img alt="" src="src/fig_141.png" /></p>
+<p>Основным недостатком страничного распределения были блоки фиксированного размера. В "идеальном" мире мы бы хотели, чтобы размеры "блоков" совпадали с логической структурой программы - отдельный виртуальный сегмент под стек, отдельный под кучу, другой под статические переменные и т.д. Данную задачу и решает сегментное распределение: каждый сегмент имеет собственный размер.</p>
+<p>Это позволяет избежать внутренней фрагментации, связанной с округлением размера до целого числа страниц. Однако появляется внешняя фрагментация: между сегментами могут оставаться свободные участки, каждый из которых слишком мал для размещения нового сегмента, хотя суммарно свободной памяти достаточно.</p>
+<p>Соответственно, теперь при блочном распределении у нас есть таблица сегментов, в которой для каждого сегмента хранится начало раздела (base) и его размер (size). В виртуальном адресе теперь вместо номера страницы используется номер сегмента (Nseg). При формировании физического адреса проверяется, что offset &lt; size. Если проверка пройдена и доступ разрешён, физический адрес получается как base + offset. При невыполнении условия создаётся прерывание.</p>
+<p>Преимущества данной модели:</p>
+<ul>
+<li>разделение памяти соответствует логической структуре программы</li>
+<li>нет внутренней фрагментации из-за округления до размера страницы</li>
+<li>можно независимо задавать права доступа к сегментам и организовывать их совместное использование</li>
+<li>таблица сегментов может быть сравнительно небольшой, если сегментов немного</li>
+</ul>
+<p>Из недостатков — внешняя фрагментация и необходимость размещать каждый загруженный сегмент в непрерывном участке физической памяти. Для получения достаточно большого свободного участка может потребоваться перемещение сегментов.</p>
+<p>Подкачка при этом остаётся возможной, но выгружать и возвращать приходится целые сегменты. Если нужен лишь небольшой участок большого сегмента, всё равно потребуется загрузить сегмент целиком. Поэтому такая подкачка менее гибкая, чем страничная.</p>
+<h3 id="6-сегментно-страничное-распределение">6. Сегментно-страничное распределение</h3>
+<p>Основу виртуального адреса также составляют номер сегмента и смещение в нём, также имеется аппаратная таблица сегментов, благодаря которой из виртуального адреса получается <em>линейный адрес</em>, который уже представляется как номер страницы и смещение в ней. Данная модель хороша тем, что совмещает в себе преимущества страничного распределения памяти с логическим сегментированием.</p>
+<p>Одним из примеров такой реализации является модель, предложенная компанией Intel. </p>
+<p><img alt="" src="src/fig_142.png" /></p>
+<p>Виртуальный адрес в данной модели представляется в виде селектора и смещения в сегменте. Сам селектор содержит информацию, благодаря которой можно получить информацию о нахождении сегмента. Сегмент бывает двух типов: локальный, который описывается в LDT (Local Descriptor Table), и глобальный, что описывается в GDT (Global Descriptor Table). Соответственно, LDT может быть доступна лишь данному процессу, GDT доступна для всех процессов (с учётом прав). Также дескриптор сегмента хранит различную информацию об атрибутах режима доступа к сегменту.</p>
+<p>Соответственно, преобразование адреса выполняется следующим образом (в классической 32-битной страничной адресации x86 со страницами 4 КиБ):</p>
+<p><img alt="" src="src/fig_143.png" /></p>
+<p>Используется двухуровневая организация страничной памяти после преобразования виртуального адреса в линейный. Последние 12 разрядов отводятся под смещение в физической странице, а первые 20 разрядов интерпретируются как 10-разрядный индекс во «внешней» таблице групп страниц и 10-разрядный индекс в соответствующей таблице второго уровня иерархии.</p>
+<p>Из особенностей данной модели - при желании можно "отключать" отдельно сегментную или страничную составляющую модели распределения.</p>
+<h2 id="интересное-про-linux">Интересное про Linux</h2>
+<p>!!! Спойлер - дальше необязательное, но (вроде) интересное про ОЗУ.</p>
+<p>Вообще говоря, ОЗУ - прежде всего <em>память</em>, поэтому Linux-система может и использовать её для хранения различных данных. А учитывая, что ОЗУ сохраняет данные, лишь пока есть питание - лучше всего хранить <strong><em>временные</em></strong> данные.</p>
+<h3 id="tmp---раздел-который-mountится-в-озу"><code>/tmp</code> - раздел, который mount'ится в ОЗУ</h3>
+<p>Стандартно этот раздел mount'ится как <code>tmpfs</code> в <code>/etc/fstab</code> (хотя записи там может и не быть) и используется программами (и пользователем) как раздел, в который скидываются временные, но служебные файлики. ИИ-агенты часто используют его для клона репозитория, написания скриптов для разового теста и т.д.</p>
+<p>Идеология такая, что никто не может гарантировать, что записанное туда не сотрётся уже через секунду.</p>
+<p>Размер одного mount-point с типом <code>tmpfs</code> стандартно ограничен половиной всего объёма ОЗУ. Но на раздел OOM-killer не придёт, очистить автоматически его смогут разве что сторонние службы.</p>
+<p><strong><em>Примечание:</em></strong> вообще говоря, можно смонтировать любой (в пределах разумного) раздел в системе как <code>tmpfs</code>, и тогда записанные туда данные будут храниться в ОЗУ. Помимо преимущества в очистке "мусора" после перезагрузки системы, работа с файлами в tmpfs будет быстрее, т.к. файлы читаются не с диска, а из быстрого ОЗУ.</p>
+<p><strong><em>Примечание 2:</em></strong> вообще говоря, <code>/run</code> (раздел с кучей информации о состоянии работающей системы) монтируется именно как <code>tmpfs</code>. (Логично, что хранить информацию, например, о процессе после выключения компьютера нам нет никакого смысла)</p>
+<h3 id="zram">zram</h3>
+<p>Наравне с файлом подкачки (swap - место в памяти, куда "выкачиваются" неиспользуемые страницы), для "увеличения" объёма ОЗУ существует и <code>zram</code>.</p>
+<p><code>zram</code> - механизм, который на части ОЗУ создаёт блочное устройство (/dev/zram0), на котором данные сжимаются (стандартно используется алгоритм сжатия zstd). Само блочное устройство используется (зачастую) как дополнительный swap.</p>
+<p>Может использоваться наравне с файлом подкачки на диске и представляет собой компромисс между скоростью чтения/записи и размером swap-пространства. Т.е. пытается совместить лучшее от обоих миров</p>
 
 
 
